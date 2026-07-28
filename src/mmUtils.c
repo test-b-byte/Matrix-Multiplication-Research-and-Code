@@ -11,7 +11,7 @@ typedef struct {
 } Matrix;
 
 
-//method which allocated a slab of contiguous memory to build a matrix
+//method which allocates a slab of contiguous memory to build a matrix
 Matrix memory_matrix(int n) {
     Matrix m;
     m.size = n;
@@ -28,13 +28,50 @@ Matrix memory_matrix(int n) {
 //generate the matrix and populate it with various values in rang (-100, 100). Calls the memory allocation method
 
 Matrix generate_matrix(int n) {
-    Matrix m = memory_matrix(n);
+    Matrix mm_matrix = memory_matrix(n);
 
     for (int i = 0; i < n * n; i++) {
         double minVal = -10.0;
         double maxVal = 10.0;
         // assinging each slot a randomized float between -10 and 10. 
-        m.data[i] = minVal + ((double)rand() / RAND_MAX) * (maxVal - minVal);
+        mm_matrix.data[i] = minVal + ((double)rand() / RAND_MAX) * (maxVal - minVal);
     }
-    return m;
+    return mm_matrix;
+}
+
+//used to help pad matrix find the right dimensions
+int next_power2(int n) {
+    int i = 1;
+    while (i < n) {
+        i = i *2;
+    }
+    return i;
+}
+
+//This allows for strassens algo to effectively use a matrix by ensuring n is a power of 2, we pad the missing r][c's with 0's.
+//A number of cool techniques get used here.
+Matrix pad_matrix(Matrix naive) {
+    int naiveN = naive.size;
+    int powerN = next_power2(naiveN);
+
+    Matrix padded = memory_matrix(powerN);
+
+    for (int row = 0; row < powerN; row++) {
+        for (int col = 0; col < powerN; col++) {
+            int i = row * powerN + col;
+
+            if (row >= naiveN || col >= naiveN) {
+                padded.data[i] = 0.0;
+            } else {
+                int j = row * naiveN + col;
+                padded.data[i] = naive.data[j];
+            }
+        }
+    }
+    return padded;
+}
+
+//Free matrix method. Quick call to prevent leaks and amange memory
+void free_matrix(Matrix* m) {
+
 }
