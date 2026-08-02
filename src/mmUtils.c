@@ -73,5 +73,33 @@ Matrix pad_matrix(Matrix naive) {
 
 //Free matrix method. Quick call to prevent leaks and amange memory
 void free_matrix(Matrix* m) {
-
+    free(m->data);
+    m->data = NULL;
 }
+
+
+void print_matrix(Matrix m) {
+    for (int row = 0; row < m.size; row++) {
+        for (int col = 0; col < m.size; col++) {
+            printf("%.3f ", m.data[row * m.size + col]);
+        }
+        printf("\n");
+    }
+}
+
+
+//shirnk matrix (undo padding)
+Matrix shrink_matrix(Matrix padded, int naiveN) {
+
+    Matrix de_padded = memory_matrix(naiveN);
+
+    for (int row = 0; row < naiveN; row++) {
+        for (int col = 0; col < naiveN; col++) {
+            int paddedVal = row * padded.size + col;
+            int naiveVal = row * naiveN + col;
+            de_padded.data[naiveVal] = padded.data[paddedVal];
+            }
+        }
+    return de_padded;
+}
+
