@@ -13,6 +13,19 @@
 #include "mmUtils.h"
 
 
+//The primary function. All teh parts are below
+
+Matrix strassens_MM(Matrix A, Matrix B) {
+    //Strassens requires sqaure matrixes that are power of 2
+    //First we do specs checks and call our padding formula if we need it.
+    int naiveN = A.size;
+    int powerN = next_power2(naiveN);
+    
+
+
+} 
+
+
 
 //Addition method
 Matrix matrix_addition(Matrix x, Matrix y) {
@@ -82,9 +95,101 @@ Matrix recombine_quads(Quadrants quad) {
     for (int row= 0; row < half; row++) {
         for (int col = 0; col < half; col++) {
             int fillIndex = row * half +col;
-//match relative indexes to completed index
+// match relative indexes to completed index
             recombined.data[row * n + col] = quad.a.data[fillIndex];
-            
+            recombined.data[row * n + (col + half)] = quad.b.data[fillIndex];
+            recombined.data[(row + half) * n + col] = quad.c.data[fillIndex];
+            recombined.data[(row + half) * n + (col + half)] = quad.d.data[fillIndex];
         }
     }
+    return recombined;
+}
+
+// This is the recusive core of the Strassens algorithm and we also define the M1-M7 steps after we've finished base case
+// Because Strassens creates many sub matrices, we end up making a ton of temporary matrixes and have to alot of memory mangemnet to prevent leaks
+Matrix strasssen_recursion(Matrix A, Matrix B) {
+    //Base case
+    if (A.size == 1) {
+        Matrix result = memory_matrix(1);
+        result.data[0] = A.data[0] * B.data[0];
+        return result;
+    }
+    Quadrants qa = split_matrix(A);
+    Quadrants qb = split_matrix(B);
+    
+  //sub matrices M1-M7 values
+    Matrix t1 = matrix_addition(qa.a, qa.d);
+    Matrix t2 = matrix_addition(qb.a, qb.d);
+    Matrix M1 = strasssen_recursion(t1, t2);
+    free_matrix(&t1);
+    free_matrix(&t2);
+
+    Matrix t3 = matrix_addition(qa.c, qa.d);
+    Matrix M2 = strasssen_recursion(t3, qb.a);
+    free_matrix(&t3);
+
+    Matrix t4 = matrix_subtraction(qb.b, qb.d);
+    Matrix M3 = strasssen_recursion(qa.a, t4);
+    free_matrix(&t4);
+
+    Matrix t5 = matrix_subtraction(qb.c, qb.a);
+    Matrix M4 = strasssen_recursion(qa.d, t5);
+    free_matrix(&t5);
+
+    Matrix t6 = matrix_addition(qa.a, qa.b);
+    Matrix M5 = strasssen_recursion(t6, qb.d);
+    free_matrix(&t6);
+
+    Matrix t7 = matrix_subtraction(qa.c, qa.a);
+    Matrix t8 = matrix_addition(qb.a, qb.b);
+    Matrix M6 = strasssen_recursion(t7, t8);
+    free_matrix(&t7);
+    free_matrix(&t8);
+
+    Matrix t9 = matrix_subtraction(qa.b, qa.d);
+    Matrix t10 = matrix_addition(qb.c, qb.d);
+    Matrix M7 = strasssen_recursion(t9, t10);
+    free_matrix(&t9);
+    free_matrix(&t10);
+
+    //quadrants of A and B no longer needed
+    free_matrix(&qa.a); free_matrix(&qa.b); free_matrix(&qa.c); free_matrix(&qa.d);
+    free_matrix(&qb.a); free_matrix(&qb.b); free_matrix(&qb.c); free_matrix(&qb.d);
+
+    // Use Strassens submatrixes to generate the C (resultant matrix and values)
+    Matrix t11 = matrix_addition(M1, M4);
+    Matrix t12 = matrix_subtraction(M7, M5);
+    Matrix C11 = matrix_addition(t11, t12);
+    free_matrix(&t11);
+    free_matrix(&t12);
+
+    Matrix C12 = matrix_addition(M3, M5);
+    Matrix C21 = matrix_addition(M2, M4);
+
+    Matrix t13 = matrix_subtraction(M1, M2);
+    Matrix t14 = matrix_addition(M3, M6);
+    Matrix C22 = matrix_addition(t13, t14);
+    free_matrix(&t13);
+    free_matrix(&t14);
+
+    //M1-M7 no longer needed
+    free_matrix(&M1); free_matrix(&M2); free_matrix(&M3); free_matrix(&M4);
+    free_matrix(&M5); free_matrix(&M6); free_matrix(&M7);
+
+    //Bundle them into a quadrant and recombine them for a final result
+    Quadrants C_results;
+    C_results.a = C11;
+    C_results.b = C12;
+    C_results.c = C21;
+    C_results.d = C22;
+
+    Matrix final = recombine_quads(C_results);
+
+    //C11-C22 no longer needed once recombine_quads copies their data
+    free_matrix(&C11);
+    free_matrix(&C12);
+    free_matrix(&C21);
+    free_matrix(&C22);
+
+    return final;
 }
