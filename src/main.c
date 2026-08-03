@@ -20,7 +20,10 @@
     }
     fprintf (benchmarks_CSV, "size,algorithm,trial,time_sec,memory_bytes\n");
 
-    int sizes[] = {2, 8, 10, 50, 100, 250, 500, 1000};
+    //int sizes[] = {2, 8, 10, 50, 100, 250, 500, 1000};  implementation 2
+    //int sizes[] = {500, 1000, 1500, 2000, 2500, 3000}; implementation 3 was done before memory optimization
+    //// implementation 4 and 5, padding implementatino difference, recursion starrting at <=32, and <=1
+    int sizes[] = {1,2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4098}; // implementation 6, perfect powers, <= 32 for recursion base
     int numSizes = sizeof(sizes) / sizeof(sizes[0]);
 
     for (int i = 0; i < numSizes; i ++) {

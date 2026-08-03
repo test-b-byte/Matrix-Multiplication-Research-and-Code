@@ -130,7 +130,7 @@ Matrix recombine_quads(Quadrants quad) {
 Matrix strassen_recursion(Matrix A, Matrix B) {
     //Base case / cutoff - below this size, naive multiplication is faster
     //than continuing to recurse, due to allocation overhead
-    if (A.size <= 512) {
+    if (A.size <= 32) {
         return standard_multiply(A, B);
     }
     Quadrants qa = split_matrix(A);
