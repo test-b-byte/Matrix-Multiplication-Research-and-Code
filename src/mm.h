@@ -41,4 +41,13 @@ Matrix strassens_MM(Matrix A, Matrix B);
 // mmBenchmark.c
 void run_matrix_system(int size, int trial, FILE* for_charts);
 
+
+//unit Test 
+
+int matrices_equal(Matrix a, Matrix b);
+void test_small_known_case(void);
+void test_power_of_2_random(void);
+void test_non_power_of_2_random(void);
+void run_all_tests(void);
+
 #endif

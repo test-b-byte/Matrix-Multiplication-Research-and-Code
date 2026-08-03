@@ -11,6 +11,13 @@
  int main( int argc, char *argv[]) {
     // seed time to current to ensure varied outputs.
     srand(time(NULL));
+    
+    // run unit tests before benchmarking.
+    run_all_tests(void);
+
+
+
+
 
     //CSV file genreation, to prepare for benchmarking alogrythm performance
     FILE* benchmarks_CSV = fopen("results/benchmark_results.csv", "w");
