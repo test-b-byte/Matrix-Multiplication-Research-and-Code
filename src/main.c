@@ -20,11 +20,12 @@
     }
     fprintf (benchmarks_CSV, "size,algorithm,trial,time_sec,memory_bytes\n");
 
-    int sizes[] = {2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512, 768, 1024};
+    int sizes[] = {2, 8, 10, 50, 100, 250, 500, 1000};
     int numSizes = sizeof(sizes) / sizeof(sizes[0]);
 
     for (int i = 0; i < numSizes; i ++) {
-        for (int trial = 1; trial < 4; trial++) {
+        for (int trial = 1; trial < 3; trial++) {
+            printf("Running size %d, trial %d...\n", sizes[i], trial);
             run_matrix_system(sizes[i], trial, benchmarks_CSV);
             }
         }

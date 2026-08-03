@@ -6,6 +6,9 @@
  * Strassens will divide the 2 Matrices into 8 Quadrants. we then Form 7 sub matrices using teh M1-M7 formaulas. 
  * Strassens has more arithmatiec and procedural "complexity" so we'll need multiple methods in roder to deal with these
  * different smaller calculations.
+ * 
+ * 
+ * NOTE: After implementation 1, I decided to add a cut off. The poitn at whihc Strassens would be competitve seems far away. 
 */
 #include <stdio.h>
 #include <stdlib.h>
@@ -125,11 +128,10 @@ Matrix recombine_quads(Quadrants quad) {
 // This is the recusive core of the Strassens algorithm and we also define the M1-M7 steps after we've finished base case
 // Because Strassens creates many sub matrices, we end up making a ton of temporary matrixes and have to alot of memory mangemnet to prevent leaks
 Matrix strassen_recursion(Matrix A, Matrix B) {
-    //Base case
-    if (A.size == 1) {
-        Matrix result = memory_matrix(1);
-        result.data[0] = A.data[0] * B.data[0];
-        return result;
+    //Base case / cutoff - below this size, naive multiplication is faster
+    //than continuing to recurse, due to allocation overhead
+    if (A.size <= 512) {
+        return standard_multiply(A, B);
     }
     Quadrants qa = split_matrix(A);
     Quadrants qb = split_matrix(B);

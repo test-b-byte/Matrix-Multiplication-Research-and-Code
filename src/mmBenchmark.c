@@ -33,6 +33,7 @@ void run_matrix_system(int size, int trial, FILE* for_charts) {
 
     fprintf(for_charts, "%d,standard,%d,%f,%ld\n", size, trial, standard_time, standard_memory);
     fprintf(for_charts, "%d,strassen,%d,%f,%ld\n", size, trial, strassens_time, strassens_memory);
+    printf("  size=%d  naive=%fs  strassen=%fs\n", size, standard_time, strassens_time);
 
     free_matrix(&A);
     free_matrix(&B);
