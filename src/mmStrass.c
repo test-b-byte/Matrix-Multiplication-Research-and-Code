@@ -20,8 +20,26 @@ Matrix strassens_MM(Matrix A, Matrix B) {
     //First we do specs checks and call our padding formula if we need it.
     int naiveN = A.size;
     int powerN = next_power2(naiveN);
+    int needsPadding = (naiveN < powerN);
     
+    // Line if/esle : "conditon ? true correlate : false correlate"
+    Matrix workingA = needsPadding ? pad_matrix(A) : A;
+    Matrix workingB = needsPadding ? pad_matrix(B) : B;
 
+    Matrix proccessingM = strassen_recursion(workingA, workingB);
+
+    if (needsPadding) {
+        free_matrix(&workingA);
+        free_matrix(&workingB);
+    }
+
+    if (!needsPadding) {
+        return proccessingM;
+    }
+    //shrink and free padded if need be
+    Matrix deprocessed = shrink_matrix(proccessingM, naiveN);
+    free_matrix(&proccessingM);
+    return deprocessed;
 
 } 
 
@@ -107,7 +125,7 @@ Matrix recombine_quads(Quadrants quad) {
 
 // This is the recusive core of the Strassens algorithm and we also define the M1-M7 steps after we've finished base case
 // Because Strassens creates many sub matrices, we end up making a ton of temporary matrixes and have to alot of memory mangemnet to prevent leaks
-Matrix strasssen_recursion(Matrix A, Matrix B) {
+Matrix strassen_recursion(Matrix A, Matrix B) {
     //Base case
     if (A.size == 1) {
         Matrix result = memory_matrix(1);
@@ -120,35 +138,35 @@ Matrix strasssen_recursion(Matrix A, Matrix B) {
   //sub matrices M1-M7 values
     Matrix t1 = matrix_addition(qa.a, qa.d);
     Matrix t2 = matrix_addition(qb.a, qb.d);
-    Matrix M1 = strasssen_recursion(t1, t2);
+    Matrix M1 = strassen_recursion(t1, t2);
     free_matrix(&t1);
     free_matrix(&t2);
 
     Matrix t3 = matrix_addition(qa.c, qa.d);
-    Matrix M2 = strasssen_recursion(t3, qb.a);
+    Matrix M2 = strassen_recursion(t3, qb.a);
     free_matrix(&t3);
 
     Matrix t4 = matrix_subtraction(qb.b, qb.d);
-    Matrix M3 = strasssen_recursion(qa.a, t4);
+    Matrix M3 = strassen_recursion(qa.a, t4);
     free_matrix(&t4);
 
     Matrix t5 = matrix_subtraction(qb.c, qb.a);
-    Matrix M4 = strasssen_recursion(qa.d, t5);
+    Matrix M4 = strassen_recursion(qa.d, t5);
     free_matrix(&t5);
 
     Matrix t6 = matrix_addition(qa.a, qa.b);
-    Matrix M5 = strasssen_recursion(t6, qb.d);
+    Matrix M5 = strassen_recursion(t6, qb.d);
     free_matrix(&t6);
 
     Matrix t7 = matrix_subtraction(qa.c, qa.a);
     Matrix t8 = matrix_addition(qb.a, qb.b);
-    Matrix M6 = strasssen_recursion(t7, t8);
+    Matrix M6 = strassen_recursion(t7, t8);
     free_matrix(&t7);
     free_matrix(&t8);
 
     Matrix t9 = matrix_subtraction(qa.b, qa.d);
     Matrix t10 = matrix_addition(qb.c, qb.d);
-    Matrix M7 = strasssen_recursion(t9, t10);
+    Matrix M7 = strassen_recursion(t9, t10);
     free_matrix(&t9);
     free_matrix(&t10);
 

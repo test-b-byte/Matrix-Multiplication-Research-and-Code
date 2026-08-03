@@ -1,0 +1,40 @@
+/**
+ * This file just holds the calls, generating the matrixes, trackign time and then organizing a CSV file
+ * so I can graph them for visuals laters. NOTE: mmTest file are the unit tests. 
+ * 
+ */
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include "mm.h"
+
+
+void run_matrix_system(int size, int trial, FILE* for_charts) {
+    Matrix A = generate_matrix(size);
+    Matrix B = generate_matrix(size);
+
+    //Run and test Standard Matrix Multiplication.
+    peak_memory = 0;
+    clock_t start = clock();
+    Matrix C_naive = standard_mulitply(A, B);
+    clock_t end = clock();
+    double standard_time = (double)(end-start) / CLOCKS_PER_SEC;
+    long standard_memory = peak_memory;
+    free_matrix(&C_naive);
+
+    //Test Strassens 
+    peak_memory = 0;
+    clock_t start2 = clock();
+    Matrix C_smm = strassens_MM(A, B);
+    clock_t end2 = clock();
+    double strassens_time = (double)(end2 - start2) / CLOCKS_PER_SEC;
+    long strassens_memory = peak_memory;
+    free_matrix(&C_smm);
+
+    fprintf(for_charts, "%d,standard,%d,%f,%ld\n", size, trial, standard_time, standard_memory);
+    fprintf(for_charts, "%d,strassen,%d,%f,%ld\n", size, trial, strassens_time, strassens_memory);
+
+    free_matrix(&A);
+    free_matrix(&B);
+}

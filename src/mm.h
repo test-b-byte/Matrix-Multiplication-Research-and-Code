@@ -1,5 +1,8 @@
 
 
+extern long current_memory;
+extern long peak_memory;
+
 
 typedef struct {
     int size;

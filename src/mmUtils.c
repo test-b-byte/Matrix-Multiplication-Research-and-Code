@@ -5,6 +5,11 @@
 #include <stddef.h>
 
 
+//memory tracking containers
+long current_memory = 0;
+long peak_memory = 0;
+
+
 typedef struct {
     int size;
     double* data;
@@ -20,6 +25,12 @@ Matrix memory_matrix(int n) {
     if(m.data == NULL) {
         fprintf(stderr, "Error: memory block not available for a %dx%d matrix\n", n, n);
         exit(EXIT_FAILURE);
+    }
+
+    //tracks memory usage as we go. current will be adjusted as we add or free memory. peak will monitor highest point
+    current_memory += n * n * sizeof(double);
+    if (current_memory > peak_memory) {
+        peak_memory = current_memory;
     }
     return m;
 }
@@ -71,8 +82,9 @@ Matrix pad_matrix(Matrix naive) {
     return padded;
 }
 
-//Free matrix method. Quick call to prevent leaks and amange memory
+//Free matrix method. Quick call to prevent leaks and manage/ track mem usage
 void free_matrix(Matrix* m) {
+    current_memory -= m->size * m->size * sizeof(double);
     free(m->data);
     m->data = NULL;
 }
