@@ -7,7 +7,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-
+#include "mm.h"
 
 void run_matrix_system(int size, int trial, FILE* for_charts) {
     Matrix A = generate_matrix(size);
