@@ -83,7 +83,7 @@ void free_matrix(Matrix* m) {
     m->data = NULL;
 }
 
-
+//can call this to view matrices in terminal
 void print_matrix(Matrix m) {
     for (int row = 0; row < m.size; row++) {
         for (int col = 0; col < m.size; col++) {

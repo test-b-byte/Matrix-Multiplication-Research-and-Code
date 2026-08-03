@@ -1,7 +1,7 @@
 # Research Paper
-* Name:
-* Semester:
-* Topic:
+* Name: Sabastian Mandell
+* Semester: Summer 2026 
+* Topic: Strassens Matrix Multiplication Algorithm
 
 
 

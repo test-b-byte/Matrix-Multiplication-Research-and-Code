@@ -136,7 +136,15 @@ Matrix strassen_recursion(Matrix A, Matrix B) {
     Quadrants qa = split_matrix(A);
     Quadrants qb = split_matrix(B);
     
-  //sub matrices M1-M7 values
+  /**sub matrices M1-M7 values
+   * M1 = (a + d) * (e + h)
+   * M2 = (c + d) * e
+   * M3 = a * (f - h)
+   * M4 = d * (g - e)
+   * M5 = (a + b) * h
+   * M6 = (c - a) * (e + f)
+   * M7 = (b - d) * (g + h)
+  */
     Matrix t1 = matrix_addition(qa.a, qa.d);
     Matrix t2 = matrix_addition(qb.a, qb.d);
     Matrix M1 = strassen_recursion(t1, t2);
@@ -176,6 +184,12 @@ Matrix strassen_recursion(Matrix A, Matrix B) {
     free_matrix(&qb.a); free_matrix(&qb.b); free_matrix(&qb.c); free_matrix(&qb.d);
 
     // Use Strassens submatrixes to generate the C (resultant matrix and values)
+    /**
+     * C11 = M1 + M4 - M5 + M7
+     * C12 = M3 + M5
+     * C21 = M2 + M4
+     * C22 = M1 - M2 + M3 + M6
+     */
     Matrix t11 = matrix_addition(M1, M4);
     Matrix t12 = matrix_subtraction(M7, M5);
     Matrix C11 = matrix_addition(t11, t12);
