@@ -10,12 +10,6 @@ long current_memory = 0;
 long peak_memory = 0;
 
 
-typedef struct {
-    int size;
-    double* data;
-} Matrix;
-
-
 //method which allocates a slab of contiguous memory to build a matrix
 Matrix memory_matrix(int n) {
     Matrix m;

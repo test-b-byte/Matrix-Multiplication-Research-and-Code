@@ -10,7 +10,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "mm.h"
-#include "mmUtils.h"
 
 
 //The primary function. All teh parts are below

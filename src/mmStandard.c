@@ -9,11 +9,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "mm.h"
-#include "mmUtils.h"
 
 
 
-Matrix mm_standard(Matrix a, Matrix b) {
+Matrix standard_multiply(Matrix a, Matrix b) {
     // stderr check: ]
     if (a.size != b.size) {
         fprintf(stderr, "Error: matrix size mismatch (%dx%d vs %dx%d)\n",

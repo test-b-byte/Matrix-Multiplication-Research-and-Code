@@ -7,7 +7,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-#include "mm.h"
 
 
 void run_matrix_system(int size, int trial, FILE* for_charts) {
@@ -17,7 +16,7 @@ void run_matrix_system(int size, int trial, FILE* for_charts) {
     //Run and test Standard Matrix Multiplication.
     peak_memory = 0;
     clock_t start = clock();
-    Matrix C_naive = standard_mulitply(A, B);
+    Matrix C_naive = standard_multiply(A, B);
     clock_t end = clock();
     double standard_time = (double)(end-start) / CLOCKS_PER_SEC;
     long standard_memory = peak_memory;
