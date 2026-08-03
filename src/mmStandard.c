@@ -9,11 +9,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "mm.h"
-
-typedef struct {
-    int size;
-    double* data;
-} Matrix;
+#include "mmUtils.h"
 
 
 
