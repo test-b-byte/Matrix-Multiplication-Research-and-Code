@@ -1,14 +1,16 @@
 # Research Paper
 * Name: Sabastian Mandell
 * Semester: Summer 2026 
-* Topic: Strassens Matrix Multiplication Algorithm
+* Topic: Strassen's Matrix Multiplication Algorithm
 
 
 
-Note the following is an example outline to help you. Please rework as you need, you do not need to follow the section heads and *YOU SHOULD NOT* make everything a bulleted list. This needs to read as an executive report/research paper. 
+## Introduction and Project Overview
+    The subject of this project is Strassen's Matrix Multiplication Algorithm.
+Matrix multiplication is the common mathmatical process where one derives a third matrix of values from two matrixes of appropriate sizes.
 
-## Introduction
-- What is the algorithm/datastructure?
+
+
 - What is the problem it solves? 
 - Provide a brief history of the algorithm/datastructure. (make sure to cite sources)
 - Provide an introduction to the rest of the paper. 
