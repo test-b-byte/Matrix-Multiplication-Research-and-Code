@@ -9,8 +9,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;The subject of this project is Strassen's Matrix Multiplication Algorithm.
 Matrix multiplication is the common mathmatical process where one derives a third matrix of values from two matrixes that follows a series of core rules[1], to include
 the Compatibillity Rule, which states in order to multiply A x B, the number (or type) of columns in matrix A must be equal to the rows of matrix B[2].
-Exmaple: 
-    
+Example: 
+
     Matrix A (Shows the material requirements to create products)
               wood   screws
        chair[   4       6   ]
@@ -26,11 +26,9 @@ Exmaple:
       store 1[  62      58   ]
       store 2[  48      58   ]
 
-
-
-- What is the problem it solves? 
-- Provide a brief history of the algorithm/datastructure. (make sure to cite sources)
-- Provide an introduction to the rest of the paper. 
+Matrix multiplication is heavily used modern computer sciecne and programming, ranging from use mathmatical applications, computer graphics, and artifical intelligence,
+where weights are stored and computed between layers of neural networks[5]. Because advanced or complex computer applciations require millions or even billions of these operations,
+the efficiency of matrix multiplication represents sginifcant area of interest in our time and energy costs in important enterprises. 
 
 
 ## Analysis of Algorithm/Datastructure
@@ -72,8 +70,13 @@ Make sure to include the following:
 [2] Neso Academy. (2019, March 22). C Program for Matrix Multiplication (Part 1) [Video]. 
 YouTube. https://www.youtube.com/watch?v=aAFP5wsmH2k
 
-[3]1-	Strassen, V. (1969). Gaussian Elimination Is Not Optimal. 
+[3] Strassen, V. (1969). Gaussian Elimination Is Not Optimal. 
 Numerische Mathematik, 13(4), 354–356. https://doi.org/10.1007/BF02165411
 
 [4] Neso Academy. (2019, March 29). C Program for Matrix Multiplication (Part 2) [Video]. 
 YouTube. https://www.youtube.com/watch?v=jzdQqoG1tZs
+
+[5]	Negasa, D., Mohamed, N. O., & Ghani, A. (2026). MAC Performance and 
+Algorithmic Optimization in Matrix Multiplication Workloads. arXiv preprint 
+arXiv:2606.01174. https://arxiv.org/abs/2606.01174
+
