@@ -7,8 +7,8 @@
  * Strassens has more arithmatiec and procedural "complexity" so we'll need multiple methods in roder to deal with these
  * different smaller calculations.
  * 
- * 
- * NOTE: After implementation 1, I decided to add a cut off. The poitn at whihc Strassens would be competitve seems far away. 
+ * NOTE: After implementation 1, I decided to add a cut off for recusive call. Later is became clear that the majority of efficiency was lost 
+ * during the padding/depadding process.
 */
 #include <stdio.h>
 #include <stdlib.h>

@@ -5,12 +5,21 @@
 
  #include <stdio.h>
  #include <stdlib.h>
+ #include <string.h>
  #include <time.h>
  #include "mm.h"
 
  int main( int argc, char *argv[]) {
     // seed time to current to ensure varied outputs.
     srand(time(NULL));
+
+    if (argc == 3 && strcmp(argv[1], "print") == 0) {
+        int n = atoi(argv[2]);
+        Matrix m = generate_matrix(n, 0);
+        print_matrix(m);
+        free_matrix(&m);
+        return 0;
+    }
     
     // run unit tests before benchmarking.
     run_all_tests();
