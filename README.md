@@ -6,7 +6,7 @@
 
 
 ## Introduction and Project Overview
-> The subject of this project is Strassen's Matrix Multiplication Algorithm.
+&nbsp;&nbsp;&nbsp;&nbsp;The subject of this project is Strassen's Matrix Multiplication Algorithm.
 Matrix multiplication is the common mathmatical process where one derives a third matrix of values from two matrixes that follows a series of core rules[1], to include
 the Compatibilloity Rule, which states in order to multiply A x B, the number (or type) of Columns in matrix A must be equal to the rows of matrix B.[2] While other rules are important, Strassen's algorithm specifically deals with, not only square matrices, but square matrices who's value it a power of 2, such as 2x2, 4x4, 32x32, etc.[3]
 
