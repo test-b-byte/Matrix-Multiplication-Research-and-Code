@@ -65,8 +65,8 @@ void test_small_known_case(void) {
 //never get triggered. Just checks the core recursive algorithm itself.
 void test_power_of_2_random(void) {
     int n = 64;  // already a power of 2, so no padding logic gets exercised
-    Matrix A = generate_matrix(n);
-    Matrix B = generate_matrix(n);
+    Matrix A = generate_matrix(n, 0);
+    Matrix B = generate_matrix(n, 0);
 
     Matrix expected = standard_multiply(A, B);
     Matrix actual = strassens_MM(A, B);
@@ -87,8 +87,8 @@ void test_power_of_2_random(void) {
 //shrink_matrix to actually run. Catches bugs the power-of-2 test can't see.
 void test_non_power_of_2_random(void) {
     int n = 100;  // not a power of 2, so pad_matrix/shrink_matrix get exercised
-    Matrix A = generate_matrix(n);
-    Matrix B = generate_matrix(n);
+    Matrix A = generate_matrix(n, 0);
+    Matrix B = generate_matrix(n, 0);
 
     Matrix expected = standard_multiply(A, B);
     Matrix actual = strassens_MM(A, B);

@@ -31,15 +31,19 @@ Matrix memory_matrix(int n) {
 
 
 //generate the matrix and populate it with various values in rang (-100, 100). Calls the memory allocation method
+// We've added the option via a second parameter to create a sparse matrix, where 95% (approximately) of the values within a matrix will be 0
 
-Matrix generate_matrix(int n) {
+Matrix generate_matrix(int n, int sparse) {
     Matrix mm_matrix = memory_matrix(n);
+    double minVal = -10.0;
+    double maxVal = 10.0;
 
     for (int i = 0; i < n * n; i++) {
-        double minVal = -10.0;
-        double maxVal = 10.0;
-        // assinging each slot a randomized float between -10 and 10. 
-        mm_matrix.data[i] = minVal + ((double)rand() / RAND_MAX) * (maxVal - minVal);
+        if (sparse && rand() % 100 < 95) {
+            mm_matrix.data[i] = 0.0;
+        } else {
+            mm_matrix.data[i] = minVal + ((double)rand() / RAND_MAX) * (maxVal - minVal);
+        }
     }
     return mm_matrix;
 }

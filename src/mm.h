@@ -20,7 +20,7 @@ typedef struct {
 
 // mmUtils.c 
 Matrix memory_matrix(int n);
-Matrix generate_matrix(int n);
+Matrix generate_matrix(int n, int sparse);
 int next_power2(int n);
 Matrix pad_matrix(Matrix naive);
 void free_matrix(Matrix* m);
@@ -39,7 +39,7 @@ Matrix strassen_recursion(Matrix A, Matrix B);
 Matrix strassens_MM(Matrix A, Matrix B);
 
 // mmBenchmark.c
-void run_matrix_system(int size, int trial, FILE* for_charts);
+void run_matrix_system(int size, int trial, FILE* for_charts, int sparse);
 
 
 //unit Test 

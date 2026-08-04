@@ -9,9 +9,9 @@
 #include <time.h>
 #include "mm.h"
 
-void run_matrix_system(int size, int trial, FILE* for_charts) {
-    Matrix A = generate_matrix(size);
-    Matrix B = generate_matrix(size);
+void run_matrix_system(int size, int trial, FILE* for_charts, int sparse) {
+    Matrix A = generate_matrix(size, sparse);
+    Matrix B = generate_matrix(size, sparse);
 
     //Run and test Standard Matrix Multiplication.
     // I utilized the same clock method introduced in the Midsemester projects.

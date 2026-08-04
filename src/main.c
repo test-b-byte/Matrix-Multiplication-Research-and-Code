@@ -13,7 +13,11 @@
     srand(time(NULL));
     
     // run unit tests before benchmarking.
-    run_all_tests(void);
+    run_all_tests();
+
+
+    // determine if you'd like to test with sparse matrices (sparse = 1)
+    int sparse = 1;
 
 
 
@@ -30,13 +34,14 @@
     //int sizes[] = {2, 8, 10, 50, 100, 250, 500, 1000};  implementation 2
     //int sizes[] = {500, 1000, 1500, 2000, 2500, 3000}; implementation 3 was done before memory optimization
     //// implementation 4 and 5, padding implementatino difference, recursion starrting at <=32, and <=1
-    int sizes[] = {1,2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4098}; // implementation 6, perfect powers, <= 32 for recursion base
+    // int sizes[] = {1,2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096}; // implementation 6, perfect powers, <= 32 for recursion base
+    int sizes[] = {1,2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048}; // implementation 7, perfect powers, <= 32 recursive base, sparse
     int numSizes = sizeof(sizes) / sizeof(sizes[0]);
 
     for (int i = 0; i < numSizes; i ++) {
         for (int trial = 1; trial < 3; trial++) {
             printf("Running size %d, trial %d...\n", sizes[i], trial);
-            run_matrix_system(sizes[i], trial, benchmarks_CSV);
+            run_matrix_system(sizes[i], trial, benchmarks_CSV, sparse);
             }
         }
     fclose(benchmarks_CSV);
