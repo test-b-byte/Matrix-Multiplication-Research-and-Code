@@ -9,23 +9,21 @@
 &nbsp;&nbsp;&nbsp;&nbsp;The subject of this project is Strassen's Matrix Multiplication Algorithm.
 Matrix multiplication is the common mathmatical process where one derives a third matrix of values from two matrixes that follows a series of core rules[1], to include
 the Compatibillity Rule, which states in order to multiply A x B, the number (or type) of columns in matrix A must be equal to the rows of matrix B[2].
-For example: 
-
+Exmaple: 
+    Matrix A (Shows the material requirements to create products)
               wood   screws
        chair[   4       6   ]
        table[  10       8   ]
 
-Matrix B (Stores x Products)
-
+    Matrix B (Shows which items are being ordered by a couple stores)
               chair   table
-      store1[   3       5   ]
-      store2[   7       2   ]
+      store 1[   3       5   ]
+      store 2[   7       2   ]
 
-Matrix C = A x B (Stores x Materials)
-
+    Matrix C = A x B (Provides a materials requirement to meet the needs of each store)
               wood   screws
-      store1[  62      58   ]
-      store2[  48      58   ]
+      store 1[  62      58   ]
+      store 2[  48      58   ]
 
 
 
