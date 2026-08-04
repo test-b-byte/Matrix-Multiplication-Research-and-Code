@@ -30,6 +30,8 @@ Matrix multiplication is heavily used in modern computer science and programming
 where weights are stored and computed between layers of neural networks[5]. Because advanced or complex computer applications require millions or even billions of these operations,
 the efficiency of matrix multiplication represents sginifcant area of interest in our time and energy costs in important enterprises. 
 
+Standard matrix multiplication computes each new value by multiplying each pair of matching elements in the rows of one matrix and the corresponding columns of the other. Because each slot in the matrix needs to be computed (known as a "dot product" in mathmatics), and the number of rows and colums is "n", this computation process is effectively $n^2 * n$. This is where we get the O$(n^3)$ time complexity[5].
+
 
 ## Analysis of Algorithm/Datastructure
 Make sure to include the following:

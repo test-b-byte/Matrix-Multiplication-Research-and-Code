@@ -80,8 +80,8 @@ Quadrants split_matrix(Matrix incoming) {
     quad.c = memory_matrix(half);
     quad.d = memory_matrix(half);
 
-// because we're using a flattened array type design, we'll create the index key for each
-// and assign the values in the Quad struct. C only lets me return 1 type, so Quad lets me hold 4 Matrices as a single obj
+// Because we're using a flattened array type design, we'll create the index key for each
+// and assign the values in the Quad struct. C only lets me return 1 type, so Quad lets me hold 4 Matrices as a single returnable object
     for (int row = 0; row < half; row++) {
         for (int col = 0; col < half; col++) {
 
