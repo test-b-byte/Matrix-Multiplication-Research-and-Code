@@ -25,11 +25,8 @@
     run_all_tests();
 
 
-    // determine if you'd like to test with sparse matrices (sparse = 1)
+    // Sparse matrix values. Non spares are randomized between -10 and 10. Determine if you'd like to test with sparse matrices (sparse = 1)
     int sparse = 1;
-
-
-
 
 
     //CSV file genreation, to prepare for benchmarking alogrythm performance
