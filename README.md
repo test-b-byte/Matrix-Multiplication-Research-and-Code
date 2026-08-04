@@ -6,8 +6,9 @@
 
 
 ## Introduction and Project Overview
- The subject of this project is Strassen's Matrix Multiplication Algorithm.
-Matrix multiplication is the common mathmatical process where one derives a third matrix of values from two matrixes of appropriate sizes.
+> The subject of this project is Strassen's Matrix Multiplication Algorithm.
+Matrix multiplication is the common mathmatical process where one derives a third matrix of values from two matrixes that follows a series of core rules[1], to include
+the Compatibilloity Rule, which states in order to multiply A x B, the number (or type) of Columns in matrix A must be equal to the rows of matrix B.[2] While other rules are important, Strassen's algorithm specifically deals with, not only square matrices, but square matrices who's value it a power of 2, such as 2x2, 4x4, 32x32, etc.[3]
 
 
 
@@ -50,4 +51,10 @@ Make sure to include the following:
 
 
 ## References
-
+[1] Kreyszig, E. (2011). Advanced Engineering Mathematics (10th ed.). John Wiley & Sons.
+[2] Neso Academy. (2019, March 22). C Program for Matrix Multiplication (Part 1) [Video]. 
+YouTube. https://www.youtube.com/watch?v=aAFP5wsmH2k
+[3]1-	Strassen, V. (1969). Gaussian Elimination Is Not Optimal. 
+Numerische Mathematik, 13(4), 354–356. https://doi.org/10.1007/BF02165411
+[4] Neso Academy. (2019, March 29). C Program for Matrix Multiplication (Part 2) [Video]. 
+YouTube. https://www.youtube.com/watch?v=jzdQqoG1tZs
