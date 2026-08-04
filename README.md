@@ -52,9 +52,12 @@ Make sure to include the following:
 
 ## References
 [1] Kreyszig, E. (2011). Advanced Engineering Mathematics (10th ed.). John Wiley & Sons.
+
 [2] Neso Academy. (2019, March 22). C Program for Matrix Multiplication (Part 1) [Video]. 
 YouTube. https://www.youtube.com/watch?v=aAFP5wsmH2k
+
 [3]1-	Strassen, V. (1969). Gaussian Elimination Is Not Optimal. 
 Numerische Mathematik, 13(4), 354–356. https://doi.org/10.1007/BF02165411
+
 [4] Neso Academy. (2019, March 29). C Program for Matrix Multiplication (Part 2) [Video]. 
 YouTube. https://www.youtube.com/watch?v=jzdQqoG1tZs
