@@ -6,7 +6,7 @@
 
 
 ## Introduction and Project Overview
-    The subject of this project is Strassen's Matrix Multiplication Algorithm.
+ The subject of this project is Strassen's Matrix Multiplication Algorithm.
 Matrix multiplication is the common mathmatical process where one derives a third matrix of values from two matrixes of appropriate sizes.
 
 
