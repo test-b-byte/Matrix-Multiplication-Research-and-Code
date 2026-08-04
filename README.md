@@ -26,8 +26,8 @@ Example:
       store 1[  62      58   ]
       store 2[  48      58   ]
 
-Matrix multiplication is heavily used in modern computer science and programming, ranging from use simulation engines, computer graphics and rendering, and artifical intelligence,
-where weights are stored and computed between layers of neural networks[5]. Because advanced or complex computer applciations require millions or even billions of these operations,
+Matrix multiplication is heavily used in modern computer science and programming, ranging from simulation engines, computer graphics and rendering, and artificial intelligence,
+where weights are stored and computed between layers of neural networks[5]. Because advanced or complex computer applications require millions or even billions of these operations,
 the efficiency of matrix multiplication represents sginifcant area of interest in our time and energy costs in important enterprises. 
 
 
