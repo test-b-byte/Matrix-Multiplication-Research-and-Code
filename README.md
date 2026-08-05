@@ -10,6 +10,7 @@
 Matrix multiplication is the common mathmatical process where one derives a third matrix of values from two matrixes that follows a series of core rules[1], to include
 the Compatibillity Rule, which states in order to multiply A x B, the number (or type) of columns in matrix A must be equal to the rows of matrix B[2].
 Example: 
+
     _Figure 1:_
     Matrix A (Shows the material requirements to create products)
               wood   screws
@@ -30,7 +31,7 @@ Matrix multiplication is heavily used in modern computer science and programming
 where weights are stored and computed between layers of neural networks[5]. Because advanced or complex computer applications require millions or even billions of these operations,
 the efficiency of matrix multiplication represents sginifcant area of interest in our time and energy costs in important enterprises. 
 
-Standard matrix multiplication computes each new value by multiplying each pair of matching elements in the rows of one matrix and the corresponding columns of the other. Because each slot in the matrix needs to be computed (known as a "dot product" in matehmatics), and the number of rows and colums is "n", this computation process is effectively $n^2 * n$. This is where we get the $O(n^3)$ time complexity[5]. In order to populate the 2x2 matrix in Figure 1, we much multiply (screws * chairs) + (scews * tables), (wood * chairs) + (wood * screws), (chairs ordered * store 1) * (tables ordered * store 1), (chairs ordered * store 2) + (tables ordered * store 2). So we can see that where n = 2,  we will require 8 multiplcation processes, hence $O(n^3)$. 
+Standard matrix multiplication computes each new value by multiplying each pair of matching elements in the rows of one matrix and the corresponding columns of the other. Because each slot in the matrix needs to be computed (known as a "dot product" in matehmatics), and the number of rows and colums is "n", this computation process is effectively $n^2 * n$. This is where we get the $O(n^3)$ time complexity[5]. In order to populate the 2x2 matrix in Figure 1, we much multiply (screws * chairs) + (scews * tables), (wood * chairs) + (wood * screws), (chairs ordered * store 1) + (tables ordered * store 1), (chairs ordered * store 2) + (tables ordered * store 2). So we can see that where n = 2,  we will require 8 multiplcation processes, hence $O(n^3)$. 
 
 
 ## Analysis of Algorithm/Datastructure
