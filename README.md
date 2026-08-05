@@ -35,12 +35,18 @@ the efficiency of matrix multiplication represents sginifcant area of interest i
 
 Standard matrix multiplication computes each new value by multiplying each pair of matching elements in the rows of one matrix and the corresponding columns of the other. Because each slot in the matrix needs to be computed (known as a "dot product" in matehmatics), and the number of rows and colums is "n", this computation process is effectively $n^2 * n$. This is where we get the $O(n^3)$ time complexity[5]. 
 
-    In order to populate the 2x2 matrix in Figure 1, we much multiply (screws * chairs) + (scews * tables), 
-    (wood * chairs) + (wood * screws), (chairs ordered * store 1) + (tables ordered * store 1), 
-    (chairs ordered * store 2) + (tables ordered * store 2). 
+    C11 (wood needed for Store 1)   = (wood-per-chair × chairs-for-store1) + (wood-per-table × tables-for-store1)
+                                 = (4 × 3) + (10 × 5) = 12 + 50 = 62. (mp/ multiplications processes = 2)
+    C12 (wood needed for Store 2)   = (wood-per-chair × chairs-for-store2) + (wood-per-table × tables-for-store2)
+                                 = (4 × 7) + (10 × 2) = 28 + 20 = 48. (mp/ multiplications processes = 4)
+    C21 (screws needed for Store 1) = (screws-per-chair × chairs-for-store1) + (screws-per-table × tables-for-store1)
+                                 = (6 × 3) + (8 × 5) = 18 + 40 = 58. (mp/ multiplications processes = 6)
+    C22 (screws needed for Store 2) = (screws-per-chair × chairs-for-store2) + (screws-per-table × tables-for-store2)
+                                 = (6 × 7) + (8 × 2) = 42 + 16 = 58. (mp/ multiplications processes = 8)
+
 So we can see that where n = 2,  we will require 8 multiplcation processes, hence $O(n^3)$ . 
 
-Volker Strassen published a new method for multiplying square matrixes is 1968 while attempting to demonstrate that a common method for solving linear equations called Gaussian elimination was not an optimal process[3]. His method reduced the number of multiplication procceses in populating a square matirx from 8 to 7, which is approximately $O(n^2.8)$[3]. While this may not seem significant at first, in a computational process that requires millions or billions of operations, this 12-13% reduction theoretically represents major a major reduction compute. This is achieved through a series of extra addition and subtraction processes of sub-matrixes that can then populate the resultant matrix values with 7 multiplication steps instead of 8. While we can go into more detail shortly, its important to note we can expect this reduction in compute is earned through adding an extra layer of complexity and multiple small or "cheaper" computational steps, which may or may not be more efficient. 
+Volker Strassen published a new method for multiplying square matrixes is 1969 while attempting to demonstrate that a common method for solving linear equations called Gaussian elimination was not an optimal process[3]. His method reduced the number of multiplication procceses in populating a square matirx from 8 to 7, which is approximately $O(n^2.8)$[3]. While this may not seem significant at first, in a computational process that requires millions or billions of operations, this 12-13% reduction theoretically represents major a major reduction compute. This is achieved through a series of extra addition and subtraction processes of sub-matrixes that can then populate the resultant matrix values with 7 multiplication steps instead of 8. While we can go into more detail shortly, its important to note we can expect this reduction in compute is earned through adding an extra layer of complexity and multiple small or "cheaper" computational steps, which may or may not be more efficient. 
 
 
 ## Analysis of Algorithm/Datastructure
