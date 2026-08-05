@@ -37,8 +37,8 @@ Standard matrix multiplication computes each new value by multiplying each pair 
 
     In order to populate the 2x2 matrix in Figure 1, we much multiply (screws * chairs) + (scews * tables), 
     (wood * chairs) + (wood * screws), (chairs ordered * store 1) + (tables ordered * store 1), 
-    (chairs ordered * store 2) + (tables ordered * store 2). So we can see that where n = 2,  
-    we will require 8 multiplcation processes, hence $O(n^3)$. 
+    (chairs ordered * store 2) + (tables ordered * store 2). 
+So we can see that where n = 2,  we will require 8 multiplcation processes, hence $O(n^3)$ . 
 
 
 ## Analysis of Algorithm/Datastructure
