@@ -40,6 +40,8 @@ Standard matrix multiplication computes each new value by multiplying each pair 
     (chairs ordered * store 2) + (tables ordered * store 2). 
 So we can see that where n = 2,  we will require 8 multiplcation processes, hence $O(n^3)$ . 
 
+Volker Strassen published a new method for multiplying square matrixes is 1968 while attempting to demonstrate that a common method for solving linear equations called Gaussian elimination was not an optimal process[3]. His method reduced the number of multiplication procceses in populating a square matirx from 8 to 7, which is approximately $O(n^2.8)$[3]. While this may not seem significant at first, in a computational process that requires millions or billions of operations, this 12-13% reduction theoretically represents major a major reduction compute. This is achieved through a series of extra addition and subtraction processes of sub-matrixes that can then populate the resultant matrix values with 7 multiplication steps instead of 8. While we can go into more detail shortly, its important to note we can expect this reduction in compute is earned through adding an extra layer of complexity and multiple small or "cheaper" computational steps, which may or may not be more efficient. 
+
 
 ## Analysis of Algorithm/Datastructure
 Make sure to include the following:
