@@ -56,9 +56,30 @@ So we can see that where n = 2,  we will require 8 multiplcation processes, henc
 
 ## Time and Memory via Theoretical Analysis
 
-&nbsp;&nbsp;&nbsp;&nbsp; Fortunately in Strassen's paper he utilizes a proof via induction in his publication.
-    Fact 1: if we attempt to multipoly 2 square matrices, each one sized $(m * 2^k)$, where m is the size and k is the amount of recursive splitting tto be applied, the algorithm requires $m^3 * 7^k$ multiplications as well as $(5+m)(m^2) * (7^k) - 6(m2^k)^2$ addition/subtraction processes.
+&nbsp;&nbsp;&nbsp;&nbsp; Fortunately in Strassen's paper he utilizes a proof via induction in his publication. Although it very formal, I've provided a more rudimentary proof by induction below.
+    
+    Initial fact:
 
+    [Remember that in a naive matrix multiplcation, with matrices of 4x4. (n = 4), it will take 64 multiplcations processes.]
+
+    To complete Strassens recursive algorithm for
+    equivalent sized square matrixes, the totla number of mulitplcations needed will be $7^k$.
+
+    Base Case: where n = 1, we have 1x1. 0 splits are necessary, k = 0 and we need only 1 multiplication process. $7^0=1$.
+
+    Inductive stepping. Where n = 2, we have a 2x2 matrix. 1 split is necessary, k = 1. 
+    If our theory is true, we will complete 7 multiplicatino proccess. $7^1 = 7$
+
+    Another for good measure. Where n = 4, we have a 4x4 matrix. If we split 1 time, we have 2x2. 2 splits and we have 1x1.
+    k = 2. We can complete the operation with 49 multiplication processes. $7^2 = 49$
+
+    Furhter more when we compare we needed 64 multiplciations when n=4, now we only need 49!
+
+
+
+
+
+    
 
 ## Analysis of Algorithm/Datastructure
 Make sure to include the following:
