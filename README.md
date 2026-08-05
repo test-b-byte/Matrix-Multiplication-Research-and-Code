@@ -12,7 +12,9 @@ the Compatibillity Rule, which states in order to multiply A x B, the number (or
 Example: 
 
     *Figure 1:*
+
     \`\`\`
+    
     Matrix A (Shows the material requirements to create products)
               wood   screws
        chair[   4       6   ]
@@ -27,6 +29,7 @@ Example:
               wood   screws
       store 1[  62      58   ]
       store 2[  48      58   ]
+
     \`\`\`
 
 Matrix multiplication is heavily used in modern computer science and programming, ranging from simulation engines, computer graphics and rendering, and artificial intelligence,
