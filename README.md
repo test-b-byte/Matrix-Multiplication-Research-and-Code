@@ -35,6 +35,8 @@ the efficiency of matrix multiplication represents sginifcant area of interest i
 
 Standard matrix multiplication computes each new value by multiplying each pair of matching elements in the rows of one matrix and the corresponding columns of the other. Because each slot in the matrix needs to be computed (known as a "dot product" in matehmatics), and the number of rows and colums is "n", this computation process is effectively $n^2 * n$. This is where we get the $O(n^3)$ time complexity[5]. 
 
+*Figure 2: Using explicit example of the table in Figure 1 to demonstrate presumed Big O time-complexity.*
+
     C11 (wood needed for Store 1)   = (wood-per-chair × chairs-for-store1) + (wood-per-table × tables-for-store1)
                                  = (4 × 3) + (10 × 5) = 12 + 50 = 62. (mp/ multiplications processes = 2)
     C12 (wood needed for Store 2)   = (wood-per-chair × chairs-for-store2) + (wood-per-table × tables-for-store2)
