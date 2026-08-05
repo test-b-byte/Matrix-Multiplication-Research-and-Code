@@ -66,17 +66,17 @@ Initial fact:
 
 To complete Strassens recursive algorithm for
 equivalent sized square matrices, the total number of mulitplcations needed will be $7^k$,
-where k represents the number of times we must split our square matrix (n/2).
+where k represents the number of times we must split our square matrix $(n/2)$.
 
-Base Case: where n = 1, we have 1x1. 0 splits are necessary, k = 0 and we need only 1 multiplication process. $7^0=1$.
+Base Case: where $n = 1$, we have $1x1$. 0 splits are necessary, $k = 0$ and we need only 1 multiplication process. $7^0=1$.
 
-Inductive stepping. Where n = 2, we have a 2x2 matrix. 1 split is necessary, k = 1. 
+Inductive stepping. Where $n = 2$, we have a $2x2$ matrix. 1 split is necessary, $k = 1$. 
 If our theory is true, we will complete 7 multiplication proccesses. $7^1 = 7$
 
-Another for good measure. Where n = 4, we have a 4x4 matrix. If we split 1 time, we have 2x2. 2 splits and we have 1x1.
-k = 2. We can complete the operation with 49 multiplication processes. $7^2 = 49$
+Another for good measure. Where $n = 4$, we have a $4x4$ matrix. If we split 1 time, we have 2x2. 2 splits and we have 1x1.
+$k = 2$. We can complete the operation with 49 multiplication processes. $7^2 = 49$
 
-Further more when we compare we needed 64 multiplciations when n=4, now we only need 49!
+Further more when we compare we needed 64 multiplciations when $n=4$, now we only need 49!
 
 ______________________________________________
 
