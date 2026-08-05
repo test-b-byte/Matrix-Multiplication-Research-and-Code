@@ -57,7 +57,7 @@ So we can see that where n = 2,  we will require 8 multiplcation processes, henc
 ## Time and Memory via Theoretical Analysis
 
 &nbsp;&nbsp;&nbsp;&nbsp; Fortunately in Strassen's paper he utilizes a proof via induction in his publication.
-    Fact 1: if we attempt to multipoly 2 square matrices, each one sized $(m * 2^k)$, where m is the size and k is the amount of recursive splitting tto be applied, the algorithm requires $m^3 * 7^k$ multiplications as well as $(5+m)m^27^k - 6(m2^k)^2$ addition/subtraction processes.
+    Fact 1: if we attempt to multipoly 2 square matrices, each one sized $(m * 2^k)$, where m is the size and k is the amount of recursive splitting tto be applied, the algorithm requires $m^3 * 7^k$ multiplications as well as $(5+m)(m^2) * (7^k) - 6(m2^k)^2$ addition/subtraction processes.
 
 
 ## Analysis of Algorithm/Datastructure
