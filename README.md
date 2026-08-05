@@ -11,10 +11,9 @@ Matrix multiplication is the common mathmatical process where one derives a thir
 the Compatibillity Rule, which states in order to multiply A x B, the number (or type) of columns in matrix A must be equal to the rows of matrix B[2].
 Example: 
 
-    *Figure 1:*
+    *Figure 1: Matrix Multiplication example.*
 
-    \`\`\`
-    
+    ```
     Matrix A (Shows the material requirements to create products)
               wood   screws
        chair[   4       6   ]
@@ -30,7 +29,7 @@ Example:
       store 1[  62      58   ]
       store 2[  48      58   ]
 
-    \`\`\`
+    ```
 
 Matrix multiplication is heavily used in modern computer science and programming, ranging from simulation engines, computer graphics and rendering, and artificial intelligence,
 where weights are stored and computed between layers of neural networks[5]. Because advanced or complex computer applications require millions or even billions of these operations,
