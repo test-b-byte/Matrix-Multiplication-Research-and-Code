@@ -11,7 +11,7 @@ Matrix multiplication is the common mathmatical process where one derives a thir
 the Compatibillity Rule, which states in order to multiply A x B, the number (or type) of columns in matrix A must be equal to the rows of matrix B[2].
 Example: 
 
-    _Figure 1:_
+    *Figure 1:*
     Matrix A (Shows the material requirements to create products)
               wood   screws
        chair[   4       6   ]
