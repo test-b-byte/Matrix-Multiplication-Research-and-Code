@@ -99,15 +99,15 @@ Master's Theorem derives a conlcusion from 1 of 3 results:
 [6]
 
 In the case of Strassens algorithm
-$a = 7$ (number of recursive calls per leve)
-$b = 2$ (matrices get halved each time)
-$f(n) = n^2$ (adition computations per level)
+- $a = 7$ (number of recursive calls per leve)
+- $b = 2$ (matrices get halved each time)
+- $f(n) = n^2$ (adition computations per level)
 
-$log_b(a) = log_2(7) ≈ 2.807
-n^(log_b(a)) = n^2.807
-f(n) = n²
-n^(log_b(a)) = n^2.807
-2 < 2.807  →  f(n) grows slower than n^(log_b(a))$
+- $log_b(a) = log_2(7) ≈ 2.807$
+- $n^(log_b(a)) = n^2.807$
+- $f(n) = n²$
+- $n^(log_b(a)) = n^2.807$
+- $2 < 2.807$ or f(n) grows slower 
 
 because f(n) grows slower, we can say that $O(n^2.8)$ or the recursive calls are the determining factor for runtime.
 ______________________________________________
