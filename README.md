@@ -29,11 +29,12 @@ the Compatibillity Rule, which states in order to multiply A x B, the number (or
       store 2[  48      58   ]
 
 
-Matrix multiplication is heavily used in modern computer science and programming, ranging from simulation engines, computer graphics and rendering, and artificial intelligence,
+&nbsp;&nbsp;&nbsp;&nbsp;Matrix multiplication is heavily used in modern computer science and programming, ranging from simulation engines, computer graphics and rendering, and artificial intelligence,
 where weights are stored and computed between layers of neural networks[5]. Because advanced or complex computer applications require millions or even billions of these operations,
 the efficiency of matrix multiplication represents sginifcant area of interest in our time and energy costs in important enterprises. 
 
-Standard matrix multiplication computes each new value by multiplying each pair of matching elements in the rows of one matrix and the corresponding columns of the other. Because each slot in the matrix needs to be computed (known as a "dot product" in matehmatics), and the number of rows and colums is "n", this computation process is effectively $n^2 * n$. This is where we get the $O(n^3)$ time complexity[5]. 
+&nbsp;&nbsp;&nbsp;&nbsp;Standard matrix multiplication computes each new value by multiplying each pair of matching elements in the rows of one matrix and the corresponding columns of the other. Because each slot in the matrix needs to be computed (known as a "dot product" in matehmatics), and the number of rows and colums is "n", this computation process is effectively $n^2 * n$. This is where we get the $O(n^3)$ time complexity[5]. 
+
 
 *Figure 2: Using explicit example of the table in Figure 1 to demonstrate presumed Big O time-complexity.*
 
@@ -48,7 +49,15 @@ Standard matrix multiplication computes each new value by multiplying each pair 
 
 So we can see that where n = 2,  we will require 8 multiplcation processes, hence $O(n^3)$ . 
 
-Volker Strassen published a new method for multiplying square matrixes is 1969 while attempting to demonstrate that a common method for solving linear equations called Gaussian elimination was not an optimal process[3]. His method reduced the number of multiplication procceses in populating a square matirx from 8 to 7, which is approximately $O(n^2.8)$[3]. While this may not seem significant at first, in a computational process that requires millions or billions of operations, this 12-13% reduction theoretically represents major a major reduction compute. This is achieved through a series of extra addition and subtraction processes of sub-matrixes that can then populate the resultant matrix values with 7 multiplication steps instead of 8. While we can go into more detail shortly, its important to note we can expect this reduction in compute is earned through adding an extra layer of complexity and multiple small or "cheaper" computational steps, which may or may not be more efficient. 
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;Volker Strassen published a new method for multiplying square matrixes is 1969 while attempting to demonstrate that a common method for solving linear equations called Gaussian elimination was not an optimal process[3]. His method reduced the number of multiplication procceses in populating a square matirx from 8 to 7, which is approximately $O(n^2.8)$[3]. While this may not seem significant at first, in a computational process that requires millions or billions of operations, this 12-13% reduction theoretically represents major a major reduction compute. This is achieved through a series of extra addition and subtraction processes of sub-matrixes that can then populate the resultant matrix values with 7 multiplication steps instead of 8. While we can go into more detail shortly, its important to note we can expect this reduction in compute is earned through adding an extra layer of complexity and multiple small or "cheaper" computational steps, which may or may not be more efficient.
+
+
+## Time and Memory via Theoretical Analysis
+
+&nbsp;&nbsp;&nbsp;&nbsp; Fortunately in Strassen's paper he utilizes a proof via induction in his publication.
+    Fact 1: if we attempt to multipoly 2 square matrices, each one sized $(m * 2^k)$, where m is the size and k is the amount of recursive splitting tto be applied, the algorithm requires $m^3 * 7^k$ multiplications as well as $(5+m)m^27^k - 6(m2^k)^2$ addition/subtraction processes.
 
 
 ## Analysis of Algorithm/Datastructure
@@ -100,3 +109,10 @@ YouTube. https://www.youtube.com/watch?v=jzdQqoG1tZs
 Algorithmic Optimization in Matrix Multiplication Workloads. arXiv preprint 
 arXiv:2606.01174. https://arxiv.org/abs/2606.01174
 
+[6] Bentley, J. L., Haken, D., & Saxe, J. B. (1980). A general method for 
+solving divide-and-conquer recurrences. ACM SIGACT News, 12(3), 36–44. 
+https://doi.org/10.1145/1008861.1008865
+
+[7] Syed Mohiuddin. (2023, December 15). Strassens Matrix Multiplication - 
+Divide & Conquer | Design & Analysis of Algorithms [Video]. YouTube. 
+https://www.youtube.com/watch?v=ZJRPY0-3F-c
