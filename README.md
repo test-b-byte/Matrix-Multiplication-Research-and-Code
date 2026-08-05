@@ -57,6 +57,7 @@ So we can see that where n = 2,  we will require 8 multiplcation processes, henc
 ## Time and Memory via Theoretical Analysis
 
 &nbsp;&nbsp;&nbsp;&nbsp; Fortunately in Strassen's paper he utilizes a proof via induction in his publication. Although it very formal, I've provided a more rudimentary proof by induction below.
+11 years after Strassen's publication, the Mater Theorum as a general method for solving divide-and-conquer recurence problems[6].
     
 *Figure 3. Proof by induction*
 ______________________________________________
@@ -80,14 +81,39 @@ Further more when we compare we needed 64 multiplciations when $n=4$, now we onl
 
 ______________________________________________
 
+11 years after Strassen's publication, the Mater Theorum as a general method for solving divide and conquer type recurrences[6].
+This allows us to doubel check if the extra additonal computations going on between the recursive calls are or are not contributing even more time complexity that
+might drive us beyond $O(n^2.8)$
+
+______________________________________________
+
+The Masters Theorum gerneally states $T(n) = a * T(n/b) + f(n)$,
+* a = the number of recursive calls made
+* b = how much smaller the recusion inputs get (as divided by b)
+* f(n) = extra work done out the recusive calls at each level (combining results, addition, subtractions, etc)
+
+Master's Theorem derives a conlcusion from 1 of 3 results:
+* if f(n) increasdes faster then n^(log_b(a)); the extra work dominates runtime.
+* if f(n) increasdes similar to n^(log_b(a)); the extra work and the recursive calls are similar.
+* if f(n) increasdes slower then n^(log_b(a)); the recurive calls are the fastest growing metric and dominate runtime.
+[6]
+
+In the case of Strassens algorithm
+$a = 7$ (number of recursive calls per leve)
+$b = 2$ (matrices get halved each time)
+$f(n) = n^2$ (adition computations per level)
+
+$log_b(a) = log_2(7) ≈ 2.807
+n^(log_b(a)) = n^2.807
+f(n) = n²
+n^(log_b(a)) = n^2.807
+2 < 2.807  →  f(n) grows slower than n^(log_b(a))$
+
+because f(n) grows slower, we can say that $O(n^2.8)$ or the recursive calls are the determining factor for runtime.
+______________________________________________
+
 
     
-
-## Analysis of Algorithm/Datastructure
-Make sure to include the following:
-- Time Complexity
-- Space Complexity
-- General analysis of the algorithm/datastructure
 
 ## Empirical Analysis
 - What is the empirical analysis?
