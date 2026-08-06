@@ -19,8 +19,13 @@ Matrix standard_multiply(Matrix a, Matrix b) {
                 a.size, a.size, b.size, b.size);
         exit(EXIT_FAILURE);
     }
-
+// Stops standard at 4096 so i can stress test Strassens alone.
     int n = a.size;
+
+    if (n > 2048) {
+        return memory_matrix(n);
+    }
+
     Matrix final = memory_matrix(n);
 
 // Because we use 1-D array to stick to memory, we use the same arithmateic formula 

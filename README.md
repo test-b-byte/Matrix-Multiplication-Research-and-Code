@@ -81,7 +81,7 @@ Further more when we compare we needed 64 multiplciations when $n=4$, now we onl
 
 ______________________________________________
 
-11 years after Strassen's publication, the Mater Theorum as a general method for solving divide and conquer type recurrences[6].
+11 years after Strassen's publication, the Mater Theorum was published as a general method for solving divide and conquer type recurrences[6].
 This allows us to doubel check if the extra additonal computations going on between the recursive calls are or are not contributing even more time complexity that
 might drive us beyond $O(n^2.8)$
 
@@ -114,34 +114,27 @@ ______________________________________________
 
 ## Space complexity
 
-As one might expect, Strassen's trades speed for space complexity and memory amnagement.
+As one might expect, Strassen's trades speed for space complexity and memory management.
 Strassens algorithm is interesting because this can vary by a number of designs, although because Strassen's
 algorithm requires a broad number of matrices, submatrices, and even extra matrices for implementations such as padding non-square or non-perfect-power matrices.
-As such memory managment, particularly in a language like C, becomes very imortant. 
+As such memory managment, particularly in a language like C, becomes very imortant. In my implementations I ran into a number of places where these trade offs actually continued
+to have an impact in the over performance based on design alone. If I had more time I would've liked to explore some of these trade offs more.
 Fortunately it is much easier to gauge and can be predicted with a simple geometric series[8]
 
 $\sum_{i=1}^{\log_2 n} \frac{(n + \log_2 n)^2}{4^i} = (n + \log_2 n)^2 \left(\frac{1}{3} - \frac{4}{3n^2}\right) \leq \frac{n^2}{2}$[8]
 
 Where n is the size of the matrix. Fortunately for each recursive call, their paper claims that memory allcoation relative to the size of the inital matrix
-provides adequate storage due to the resulting matrices in the recursive calls being continuously halved. 
-The recomnedation being summarized at around less then or equal to $(3/2)n^2$[8]
+provides adequate storage due to the resulting matrices in the recursive calls being continuously halved. Ultimately seeing where this will converge is pretty simple.
+The recomnedation by Arrogini et al. summarizes at less then or equal to $(3/2)n^2$[8]
 
-While we will analyze the data in our own runs, this puts the space complexity at approximately $O(n^2)$
-
-
+While we will analyze the data in our own runs, this equation puts the space complexity at approximately $O(n^2)$
 
 
 
-## Empirical Analysis
-- What is the empirical analysis?
-- Provide specific examples / data.
 
+
+## Empirical Analysis and Implementations
 ## Implementation
-- What language did you use?
-- What libraries did you use?
-- What were the challenges you faced?
-- Provide key points of the algorithm/datastructure implementation, discuss the code.
-- If you found code in another language, and then implemented in your own language that is fine - but make sure to document that.
 
 
 ## Summary
