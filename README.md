@@ -338,7 +338,7 @@ takes on extra computational tasks such as increasing a matrix size to reach a p
 
 
 ____________
-Implementaions 7-8
+Implementaions 7-9
 ____________
 &nbsp;&nbsp;&nbsp;&nbsp;To further our analyis in further benchmark tests I decided to re run benchmark tests with and without sparse matrices (defined as a matrix where approximately 95% of the values are 0)
 
@@ -374,7 +374,14 @@ int sparse = 1;
 *Figure: With 95% of matrix values set to zero, both the raw timing curves and the speedup ratio progression are nearly identical to the dense case, confirming that neither standard nor Strassen's algorithm exploits sparsity in their dense-array implementations.*
 
 
+&nbsp;&nbsp;&nbsp;&nbsp; Ultimately the values inside the matrixes seems to make no notable difference. Strassens remains dominant in performance. If I had more time, one thing I would have liked
+to is seen if we could take further advantage of the code design to potential shirnk or remove steps if values = 0. However, wihtut supporting archetuexcture, sparse matrices appear to provide little difference in outcomes.
 
+&nbsp;&nbsp;&nbsp;&nbsp;For my last check I decided to set an early return on Standard matrix multiplication for vallues over 2048 to save time and jsut run Strassen's on my computer to see how far it could go before breaching 5 minutes in compute time. This stress test means I have to close the program and therefore didn't popualte a CSV file, but was able to capture a screen shot of the values.
+
+
+*Strassen's algorithm was able to compute up to 8192 values within 5 minutes*
+![Strassen local stress test](results/Strassen_limit.png)
 
 
 
