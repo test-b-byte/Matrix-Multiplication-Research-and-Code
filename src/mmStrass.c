@@ -1,5 +1,5 @@
 /**
- * Starssens MM, this one ceatures a numebr of elements including breaking things down into
+ * Strassens MM, this one ceatures a numebr of elements including breaking things down into
  * the core recurtisve algorythm square of 2x2 matrixes, utilizing arithmemtic of repeated elements (A form of dynamic programming)
  * 
  * 

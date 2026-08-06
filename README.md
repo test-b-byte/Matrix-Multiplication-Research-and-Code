@@ -248,14 +248,30 @@ mm_matrix.data[row * n + col] = 5.0;
 
 
 
-<u>Implementation 1</u>
+<u>Implementation 1 and 2</u>
 ![Figure: Initial run Strassens vs Standard Matrix Multiplication, Implemntation 1](results/imp1_plot.png)
 
 *Strassen's algorithm was entirely slower than standard multiplication due to code design and implementation.*
 
+&nbsp;&nbsp;&nbsp;&nbsp; After running the first iteration it appeared that Strassens was widlly UNDERPERFORMING the naive matrix multiplication. Something seemed wrong.
+I found a few recommendations to try and debug and first I tried to reduce the number of recursive calls by setting a cut-off. I started high at 512, jsut to gauge if this recursive
+cut-off in Strassen's was where we were loosing so much speed. Recursion is famous for ballooning out of control.
 
-
-
+```c
+// This is the recursive core of the Strassens algorithm and we also define the M1-M7 steps after we've finished base case
+// Because Strassens creates many sub matrices, we end up making a ton of temporary matrixes and have to a lot of memory management to prevent leaks
+Matrix strassen_recursion(Matrix A, Matrix B) {
+    //Base case / cutoff - below this size, naive multiplication is faster
+    //than continuing to recurse, due to allocation overhead
+    if (A.size <= 512) {
+        return standard_multiply(A, B);
+    }
+    Quadrants qa = split_matrix(A);
+    Quadrants qb = split_matrix(B);
+    //sub matrices M1-M7 values...
+```
+*Recursive cut-off offered some improvement but still not performing as expected*
+![Standard vs. Strassen Multiplication Time, Per Trial (Imp_2_512, cutoff=512)](results/imp2_512_plot.png)
 
 ## Summary
 - Provide a summary of your findings
