@@ -192,13 +192,61 @@ fprintf(benchmarks_CSV, "size,algorithm,trial,time_sec,memory_bytes\n");
 ```
 
 
+&nbsp;&nbsp;&nbsp;&nbsp; A second key design choice was the data structures of the matrices themselves. The more common way we learned in class is a a double pointer array as shown below[4].
+The other option was to create a "flat" array, and using precise math and tracking to use single blocks of contiguous memory. Ultimately, I chose the latter. While double pointer design was more familiar and easier syntactically, a flattened array theoretically means the memory will be in one location, which could lead to faster computation. I included a NULL check, to let me know if there was not enough continguous memory located available. While the trade off may have been minimal in this project, I was happy to practice something new and learn a seperate design. Further design choices and implementations will be discussed as we explore the different benchmark tests.
+
+*Double Pointer array design for matrices*
+```c
+
+// Accessing an element:
+data[i][j] = 8.0;
+
+// Array-of-pointers representation ("double pointer")
+double** data = malloc(n * sizeof(double*));
+for (int i = 0; i < n; i++) {
+    data[i] = malloc(n * sizeof(double));   // each row is its OWN separate allocation
+}
+```
 
 
-<u>Implementation 1 and 2</u>
+*Single block flattened array*
+```c
+// Flattened 1D array representation
+Matrix memory_matrix(int n) {
+    Matrix m;
+    m.size = n;
+    m.data = malloc(n * n * sizeof(double));   // ONE single allocation for the whole matrix
+    if (m.data == NULL) {
+        fprintf(stderr, "Error: memory block not available for a %dx%d matrix\n", n, n);
+        exit(EXIT_FAILURE);
+    }
+    return m;
+}
+
+Matrix generate_matrix(int n, int sparse) {
+    Matrix mm_matrix = memory_matrix(n);
+    double minVal = -10.0;
+    double maxVal = 10.0;
+
+    for (int i = 0; i < n * n; i++) {
+        if (sparse && rand() % 100 < 95) {
+            mm_matrix.data[i] = 0.0;
+        } else {
+            mm_matrix.data[i] = minVal + ((double)rand() / RAND_MAX) * (maxVal - minVal);
+        }
+    }
+    return mm_matrix;
+}
+
+// Accessing an element (row, col) requires manual index math:
+mm_matrix.data[row * n + col] = 5.0;
+```
+
+
+<u>Implementation 1</u>
 ![Figure: Initial run Strassens vs Standard Matrix Multiplication, Implemntation 1](results/imp1_plot.png)
 
 *Strassen's algorithm was entirely slower than standard multiplication due to code design and implementation.*
-
 
 
 
