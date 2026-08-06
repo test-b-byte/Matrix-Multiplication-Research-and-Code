@@ -246,7 +246,7 @@ mm_matrix.data[row * n + col] = 5.0;
 
 ## Empirical Analysis (Iterative Learning across implementations)
 
-
+______________________________
 
 <u>Implementation 1-3</u>
 ______________________________
@@ -273,6 +273,7 @@ Matrix strassen_recursion(Matrix A, Matrix B) {
     //sub matrices M1-M7 values...
 ```
 *Recursive cut-off offered some improvement but still not performing as expected*
+*Implementation 3 provides signifcant clue as to what is wrong*
 ![Standard vs. Strassen Multiplication Time, Per Trial (Imp_3_3000, cutoff=512)](results/imp3_3000_plot.png)
 
 &nbsp;&nbsp;&nbsp;&nbsp; As we started implementing a recursive cut-off point we had some improvement. Memory allocation matched expectations, with Strassens being an order of magnitude larger
@@ -313,10 +314,22 @@ Matrix pad_matrix(Matrix naive) {
     return padded;
 }
 ```
+______________________________
 
 Implementations 4-6
 ____________________
 
+*Using both perfect powers AND recusive cut-off points by 32, were necessary to produced greater gains*
+
+![Standard vs. Strassen: Overall Trend and Speedup Ratio (cutoff = 32, perfect powers of 2, sizes 4-2048)](results/imp4_v5.png)
+*Figure 5: With a cutoff of 32, and only processing power-of-2 sized matrices, Strassen's exhibits the theoretical advantages we predicted.*
+
+
+![Standard vs. Strassen: Overall Trend and Speedup Ratio (no cutoff, recurses to 1x1, perfect powers of 2, sizes 1-2048)](results/imp5_1_v5.png)
+*Figure 6: Without a cutoff, Strassen returns to underperforming even with perfect powers of 2 sized matrices.*
+
+![Standard vs. Strassen: Overall Trend and Speedup Ratio (cutoff = 32, perfect powers of 2, extended to n=4098)](results/imp6_v5.png)
+*Figure 7: Accidental typo of 4098 (instead of 4096) demonstrates iimmediate loss of time advantage*
 
 
 
