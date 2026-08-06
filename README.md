@@ -129,6 +129,39 @@ The recomnedation by Arrogini et al. summarizes at less then or equal to $(3/2)n
 
 While we will analyze the data in our own runs, this equation puts the space complexity at approximately $O(n^2)$
 
+We'll analyse this empirically by tracking the peak memory usage across the program runs.
+
+```c
+//memory tracking containers (defined in mmUtils.c)
+extern long current_memory;
+extern long peak_memory;
+```
+
+```c
+//memory tracking containers
+long current_memory = 0;
+long peak_memory = 0;
+
+//method which allocates a slab of contiguous memory to build a matrix
+Matrix memory_matrix(int n) {
+    Matrix m;
+    m.size = n;
+    m.data = malloc(n * n * sizeof(double));
+    //Null check for available memory
+    if(m.data == NULL) {
+        fprintf(stderr, "Error: memory block not available for a %dx%d matrix\n", n, n);
+        exit(EXIT_FAILURE);
+    }
+
+    //tracks memory usage as we go. current will be adjusted as we add or free memory. peak will monitor highest point
+    current_memory += n * n * sizeof(double);
+    if (current_memory > peak_memory) {
+        peak_memory = current_memory;
+    }
+    return m;
+}
+```
+
 
 
 
