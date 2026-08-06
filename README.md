@@ -54,7 +54,7 @@ So we can see that where n = 2,  we will require 8 multiplcation processes, henc
 &nbsp;&nbsp;&nbsp;&nbsp;Volker Strassen published a new method for multiplying square matrixes is 1969 while attempting to demonstrate that a common method for solving linear equations called Gaussian elimination was not an optimal process[3]. His method reduced the number of multiplication procceses in populating a square matirx from 8 to 7, which is approximately $O(n^2.8)$[3]. While this may not seem significant at first, in a computational process that requires millions or billions of operations, this 12-13% reduction theoretically represents major a major reduction compute. This is achieved through a series of extra addition and subtraction processes of sub-matrixes that can then populate the resultant matrix values with 7 multiplication steps instead of 8. While we can go into more detail shortly, its important to note we can expect this reduction in compute is earned through adding an extra layer of complexity and multiple small or "cheaper" computational steps, which may or may not be more efficient.
 
 
-## Time and Memory via Theoretical Analysis
+## Time complexity via Theoretical Analysis
 
 &nbsp;&nbsp;&nbsp;&nbsp; Fortunately in Strassen's paper he utilizes a proof via induction in his publication. Although it very formal, I've provided a more rudimentary proof by induction below.
 11 years after Strassen's publication, the Mater Theorum as a general method for solving divide-and-conquer recurence problems[6].
@@ -112,20 +112,29 @@ In the case of Strassens algorithm
 because f(n) grows slower, we can say that $O(n^2.8)$ or the recursive calls are the determining factor for runtime.
 ______________________________________________
 
+## Space complexity
 
-    
+As one might expect, Strassen's trades speed for space complexity and memory amnagement.
+Strassens algorithm is interesting because this can vary by a number of designs, although because Strassen's
+algorithm requires a broad number of matrices, submatrices, and even extra matrices for implementations such as padding non-square or non-perfect-power matrices.
+As such memory managment, particularly in a language like C, becomes very imortant. 
+Fortunately it is much easier to gauge and can be predicted with a simple geometric series[8]
+
+$\sum_{i=1}^{\log_2 n} \frac{(n + \log_2 n)^2}{4^i} = (n + \log_2 n)^2 \left(\frac{1}{3} - \frac{4}{3n^2}\right) \leq \frac{n^2}{2}$[8]
+
+Where n is the size of the matrix. Fortunately for each recursive call, their paper claims that memory allcoation relative to the size of the inital matrix
+provides adequate storage due to the resulting matrices in the recursive calls being continuously halved. 
+The recomnedation being summarized at around less then or equal to $(3/2)n^2$[8]
+
+While we will analyze the data in our own runs, this puts the space complexity at approximately $O(n^2)$
+
+
+
+
 
 ## Empirical Analysis
 - What is the empirical analysis?
 - Provide specific examples / data.
-
-
-## Application
-- What is the algorithm/datastructure used for?
-- Provide specific examples
-- Why is it useful / used in that field area?
-- Make sure to provide sources for your information.
-
 
 ## Implementation
 - What language did you use?
@@ -165,3 +174,7 @@ https://doi.org/10.1145/1008861.1008865
 [7] Syed Mohiuddin. (2023, December 15). Strassens Matrix Multiplication - 
 Divide & Conquer | Design & Analysis of Algorithms [Video]. YouTube. 
 https://www.youtube.com/watch?v=ZJRPY0-3F-c
+
+[8] Arrigoni, V., Massini, A., Maggioli, F., & Rodolà, E. (2021). Efficiently 
+Parallelizable Strassen-Based Multiplication of a Matrix by its Transpose. 
+arXiv preprint arXiv:2110.13042. https://arxiv.org/pdf/2110.13042
