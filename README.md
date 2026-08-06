@@ -5,7 +5,7 @@
 
 
 
-## Introduction and Project Overview
+## Introduction and Application
 &nbsp;&nbsp;&nbsp;&nbsp;The subject of this project is Strassen's Matrix Multiplication Algorithm.
 Matrix multiplication is the common mathmatical process where one derives a third matrix of values from two matrixes that follows a series of core rules[1], to include
 the Compatibillity Rule, which states in order to multiply A x B, the number (or type) of columns in matrix A must be equal to the rows of matrix B[2].
@@ -52,6 +52,8 @@ So we can see that where n = 2,  we will require 8 multiplcation processes, henc
 
 
 &nbsp;&nbsp;&nbsp;&nbsp;Volker Strassen published a new method for multiplying square matrixes is 1969 while attempting to demonstrate that a common method for solving linear equations called Gaussian elimination was not an optimal process[3]. His method reduced the number of multiplication procceses in populating a square matirx from 8 to 7, which is approximately $O(n^2.8)$[3]. While this may not seem significant at first, in a computational process that requires millions or billions of operations, this 12-13% reduction theoretically represents major a major reduction compute. This is achieved through a series of extra addition and subtraction processes of sub-matrixes that can then populate the resultant matrix values with 7 multiplication steps instead of 8. While we can go into more detail shortly, its important to note we can expect this reduction in compute is earned through adding an extra layer of complexity and multiple small or "cheaper" computational steps, which may or may not be more efficient.
+
+&nbsp;&nbsp;&nbsp;&nbsp; While matrix multiplcation is ubiquitous in computer science, notably in machine learning for neural networks, computer graphics for things like geometric scaling or transforming, and scientific engineering such as weather modeling or simulations, Strassen's is more important from a historical, educational, and theoretical application. Most industries rely on highly specialized hardware and optimized standard multiplication processes that outperfrom Strassen's algorithm[10]. That being said, in an event or operation where these more expensive or specialized resources are not avaialble, prehaps Strassen's algorithm could still be an accessible option.
 
 
 ## Time complexity via Theoretical Analysis
@@ -289,3 +291,12 @@ https://www.youtube.com/watch?v=ZJRPY0-3F-c
 [8] Arrigoni, V., Massini, A., Maggioli, F., & Rodolà, E. (2021). Efficiently 
 Parallelizable Strassen-Based Multiplication of a Matrix by its Transpose. 
 arXiv preprint arXiv:2110.13042. https://arxiv.org/pdf/2110.13042
+
+[9] Mouhah, K., Faiz, H., & Bourhnane, S. (2023). Large Matrix Multiplication 
+Algorithms: Analysis and Comparison. In Proceedings of the 7th International 
+Conference on Algorithms, Computing and Systems (ICACS 2023). ACM. 
+https://doi.org/10.1145/3631908.3631910
+
+[10] Kamallesh, U. (2024, August 7). Why Strassen's Algorithm Is Not Used in 
+Deep Learning. Medium. 
+https://medium.com/@kamalu211/why-strassens-algorithm-is-not-used-in-deep-learning-ca8f0932355f
