@@ -332,6 +332,54 @@ ____________________
 *Figure 7: Accidental typo of 4098 (instead of 4096) demonstrates iimmediate loss of time advantage*
 
 
+&nbsp;&nbsp;&nbsp;&nbsp; Key findings: so long as an appropriate recusive cut-off is implemented and Strassen's is computing a power of 2 matrix, it has considerable advantage
+passed $n=64$. Trade off in memory usage for time complexity is as expected. Data matches theoretical anaylsis. However, these advantgaes are lost quickly is Srtrassen's algorithm 
+takes on extra computational tasks such as increasing a matrix size to reach a perfect power or if it has to run exessive recursive calculations. 
+
+
+____________
+Implementaions 7-8
+____________
+&nbsp;&nbsp;&nbsp;&nbsp;To further our analyis in further benchmark tests I decided to re run benchmark tests with and without sparse matrices (defined as a matrix where approximately 95% of the values are 0)
+
+```c
+Matrix generate_matrix(int n, int sparse) {
+    Matrix mm_matrix = memory_matrix(n);
+    double minVal = -10.0;
+    double maxVal = 10.0;
+
+    for (int i = 0; i < n * n; i++) {
+        if (sparse && rand() % 100 < 95) {
+            mm_matrix.data[i] = 0.0;
+        } else {
+            mm_matrix.data[i] = minVal + ((double)rand() / RAND_MAX) * (maxVal - minVal);
+        }
+    }
+    return mm_matrix;
+}
+```
+
+```c
+// Sparse matrix values. Non sparse are randomized between -10 and 10. Determine if you'd like to test with sparse matrices (sparse = 1)
+int sparse = 1;
+```
+
+
+*Functionally no difference in performance*
+
+![Standard vs. Strassen: Sparse comparison DENSE  (cutoff = 32, perfect powers of 2, DENSE matrices)](results/imp8_dense_v5.png)
+*Figure: Baseline performance with fully dense (non-sparse) matrices, for comparison against the sparse case below.*
+
+![Standard vs. Strassen: Sparse comparison SPARSE(cutoff = 32, perfect powers of 2, 95% SPARSE matrices)](results/imp9_sparse_v5.png)
+*Figure: With 95% of matrix values set to zero, both the raw timing curves and the speedup ratio progression are nearly identical to the dense case, confirming that neither standard nor Strassen's algorithm exploits sparsity in their dense-array implementations.*
+
+
+
+
+
+
+________
+Implementations 7 and 8
 
 ## Summary
 - Provide a summary of your findings
