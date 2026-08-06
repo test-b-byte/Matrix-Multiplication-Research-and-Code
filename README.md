@@ -165,7 +165,6 @@ Matrix memory_matrix(int n) {
 ## Empirical Analysis and Implementations
 
 &nbsp;&nbsp;&nbsp;&nbsp;The program is designed to intake some parameters and attempt to generate matrix multiplication outcomes using both Strassens algorithm and standard standard matrix multiplication(sometimes called "naive"). The program tracks peak memory usage and time completion in seconds for each trial. The resukts are benchmarked and populated into a CSV file post completion. For the implementation I chose the language C which would allowed me monitor and manage memory more precisely and give allow a quick computations. The main.c file is used as the driver. In main, one can quickly adjust different paramters including sparse or non sparse matrices, matrix sizes, number of trials per parameter iteration, as well as including unit tests or printing the matrixes to test the matrix generation function.
-implementation of unit tests.
 
 ```c
 // If you add "print" and a int when first initiating the program, it will print the matrix in the terminal.
@@ -196,9 +195,9 @@ fprintf(benchmarks_CSV, "size,algorithm,trial,time_sec,memory_bytes\n");
 
 
 <u>Implementation 1 and 2</u>
-![Figure: Initial run Strassens vs Standard Matrix Multiplication, Per Trial (Imp_1, no cutoff)](graphics/imp1_plot.png)
+![Figure: Initial run Strassens vs Standard Matrix Multiplication, Implemntation 1](results/imp1_plot.png)
 
-*Strassen's algorithmconsistently slower than standard multiplication due to allocation overhead at every level of recursion.*
+*Strassen's algorithm was entirely slower than standard multiplication due to code design and implementation.*
 
 
 
