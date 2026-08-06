@@ -10,9 +10,11 @@
  #include "mm.h"
 
  int main( int argc, char *argv[]) {
-    // seed time to current to ensure varied outputs.
+    // Seed time to current to ensure varied outputs.
     srand(time(NULL));
 
+
+    // If you add "print" and a int when first initiating the program, it will print the matrix in the terminal.
     if (argc == 3 && strcmp(argv[1], "print") == 0) {
         int n = atoi(argv[2]);
         Matrix m = generate_matrix(n, 0);
@@ -21,9 +23,8 @@
         return 0;
     }
     
-    // run unit tests before benchmarking.
+    // Unittests are run on initiation as well.
     run_all_tests();
-
 
     // Sparse matrix values. Non spares are randomized between -10 and 10. Determine if you'd like to test with sparse matrices (sparse = 1)
     int sparse = 1;
