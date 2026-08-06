@@ -162,7 +162,7 @@ Matrix memory_matrix(int n) {
 ```
 
 
-## Empirical Analysis and Implementations
+## Implementations
 
 &nbsp;&nbsp;&nbsp;&nbsp;The program is designed to intake some parameters and attempt to generate matrix multiplication outcomes using both Strassens algorithm and standard standard matrix multiplication(sometimes called "naive"). The program tracks peak memory usage and time completion in seconds for each trial. The resukts are benchmarked and populated into a CSV file post completion. For the implementation I chose the language C which would allowed me monitor and manage memory more precisely and give allow a quick computations. The main.c file is used as the driver. In main, one can quickly adjust different paramters including sparse or non sparse matrices, matrix sizes, number of trials per parameter iteration, as well as including unit tests or printing the matrixes to test the matrix generation function.
 
@@ -241,6 +241,9 @@ Matrix generate_matrix(int n, int sparse) {
 // Accessing an element (row, col) requires manual index math:
 mm_matrix.data[row * n + col] = 5.0;
 ```
+
+## Empirical Analysis (Iterative Learning across implementations)
+
 
 
 <u>Implementation 1</u>
