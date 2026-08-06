@@ -114,7 +114,7 @@ ______________________________________________
 
 ## Space complexity
 
-As one might expect, Strassen's trades speed for space complexity and memory management.
+&nbsp;&nbsp;&nbsp;&nbsp;As one might expect, Strassen's trades speed for space complexity and memory management.
 Strassens algorithm is interesting because this can vary by a number of designs, although because Strassen's
 algorithm requires a broad number of matrices, submatrices, and even extra matrices for implementations such as padding non-square or non-perfect-power matrices.
 As such memory managment, particularly in a language like C, becomes very imortant. In my implementations I ran into a number of places where these trade offs actually continued
@@ -123,12 +123,11 @@ Fortunately it is much easier to gauge and can be predicted with a simple geomet
 
 $\sum_{i=1}^{\log_2 n} \frac{(n + \log_2 n)^2}{4^i} = (n + \log_2 n)^2 \left(\frac{1}{3} - \frac{4}{3n^2}\right) \leq \frac{n^2}{2}$[8]
 
-Where n is the size of the matrix. Fortunately for each recursive call, their paper claims that memory allcoation relative to the size of the inital matrix
+&nbsp;&nbsp;&nbsp;&nbsp;Where n is the size of the matrix. Fortunately for each recursive call, their paper claims that memory allcoation relative to the size of the inital matrix
 provides adequate storage due to the resulting matrices in the recursive calls being continuously halved. Ultimately seeing where this will converge is pretty simple.
 The recomnedation by Arrogini et al. summarizes at less then or equal to $(3/2)n^2$[8]
 
-While we will analyze the data in our own runs, this equation puts the space complexity at approximately $O(n^2)$
-
+&nbsp;&nbsp;&nbsp;&nbsp;While we will analyze the data in our own runs, this equation puts the space complexity at approximately $O(n^2)$
 We'll analyse this empirically by tracking the peak memory usage across the program runs.
 
 ```c
@@ -165,7 +164,7 @@ Matrix memory_matrix(int n) {
 
 ## Empirical Analysis and Implementations
 
-The program is designed to intake some parameters and attempt to generate matrix multiplication outcomes using both Strassens algorithm and standard standard matrix multiplication(sometimes called "naive"). The program tracks peak memory usage and time completion in seconds for each trial. The resukts are benchmarked and populated into a CSV file post completion. For the implementation I chose the language C which would allowed me monitor and manage memory more precisely and give allow a quick computations. The main.c file is used as the driver. In main, one can quickly adjust different paramters including sparse or non sparse matrices, matrix sizes, number of trials per parameter iteration, as well as including unit tests or printing the matrixes to test the matrix generation function.
+&nbsp;&nbsp;&nbsp;&nbsp;The program is designed to intake some parameters and attempt to generate matrix multiplication outcomes using both Strassens algorithm and standard standard matrix multiplication(sometimes called "naive"). The program tracks peak memory usage and time completion in seconds for each trial. The resukts are benchmarked and populated into a CSV file post completion. For the implementation I chose the language C which would allowed me monitor and manage memory more precisely and give allow a quick computations. The main.c file is used as the driver. In main, one can quickly adjust different paramters including sparse or non sparse matrices, matrix sizes, number of trials per parameter iteration, as well as including unit tests or printing the matrixes to test the matrix generation function.
 implementation of unit tests.
 
 ```c
