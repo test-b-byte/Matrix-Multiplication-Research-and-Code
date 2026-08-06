@@ -248,7 +248,9 @@ mm_matrix.data[row * n + col] = 5.0;
 
 
 
-<u>Implementation 1 and 2</u>
+<u>Implementation 1-3</u>
+______________________________
+
 ![Figure: Initial run Strassens vs Standard Matrix Multiplication, Implemntation 1](results/imp1_plot.png)
 
 *Strassen's algorithm was entirely slower than standard multiplication due to code design and implementation.*
@@ -271,7 +273,52 @@ Matrix strassen_recursion(Matrix A, Matrix B) {
     //sub matrices M1-M7 values...
 ```
 *Recursive cut-off offered some improvement but still not performing as expected*
-![Standard vs. Strassen Multiplication Time, Per Trial (Imp_2_512, cutoff=512)](results/imp2_512_plot.png)
+![Standard vs. Strassen Multiplication Time, Per Trial (Imp_3_3000, cutoff=512)](results/imp3_3000_plot.png)
+
+&nbsp;&nbsp;&nbsp;&nbsp; As we started implementing a recursive cut-off point we had some improvement. Memory allocation matched expectations, with Strassens being an order of magnitude larger
+than Standard, however we still were not getting that time efficiency that we'd expect in this tradeoff. However, implementation gave me a huge hint when I saw that a matrix size of 2000, was practically
+faster then one of 1500, enarly exactly the same processing time as the same size (2000n) in a standard computation. In order to practice some defensive programming and work I had included two utilitiy methods that were likely slowing us down: Next_power_of2 and my padding/de_padding methods. These were designed to reecieve any number and simply adjust the size to the next power of 2 and then pad the matrix with 0's in order to over come Strassen's perfect square limitations.
+
+```c
+
+//used to help pad matrix find the right dimensions
+int next_power2(int n) {
+    int i = 1;
+    while (i < n) {
+        i = i *2;
+    }
+    return i;
+}
+
+//This allows for strassens algo to effectively use a matrix by ensuring n is a power of 2, we pad the missing r][c's with 0's.
+//A number of cool techniques get used here.
+Matrix pad_matrix(Matrix naive) {
+    int naiveN = naive.size;
+    int powerN = next_power2(naiveN);
+
+    Matrix padded = memory_matrix(powerN);
+
+    for (int row = 0; row < powerN; row++) {
+        for (int col = 0; col < powerN; col++) {
+            int i = row * powerN + col;
+
+            if (row >= naiveN || col >= naiveN) {
+                padded.data[i] = 0.0;
+            } else {
+                int j = row * naiveN + col;
+                padded.data[i] = naive.data[j];
+            }
+        }
+    }
+    return padded;
+}
+```
+
+Implementations 4-6
+____________________
+
+
+
 
 ## Summary
 - Provide a summary of your findings
