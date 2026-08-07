@@ -83,9 +83,9 @@ The Masters Theorum gerneally states $T(n) = a * T(n/b) + f(n)$,
 * f(n) = extra work done outside the recusive calls at each level (combining results, addition, subtractions, etc)
 
 Master's Theorem derives a conlcusion from 1 of 3 results:
-* if f(n) increasdes faster then $n^(\log_b(a))$; the extra work dominates runtime.
-* if f(n) increasdes similar to $n^(\log_b(a))$; the extra work and the recursive calls are similar.
-* if f(n) increasdes slower then $n^(\log_b(a))$; the recurive calls are the fastest growing metric and dominate runtime.
+* if f(n) increasdes faster then $n^{\log_b(a)}$; the extra work dominates runtime.
+* if f(n) increasdes similar to $n^{\log_b(a)}$; the extra work and the recursive calls are similar.
+* if f(n) increasdes slower then $n^{\log_b(a)}$; the recurive calls are the fastest growing metric and dominate runtime.
 [6]
 
 In the case of Strassens algorithm
@@ -93,10 +93,10 @@ In the case of Strassens algorithm
 - $b = 2$ (matrices get halved each time)
 - $f(n) = n^2$ (adition computations per level)
 
-- $\og_b(a) = \log_2(7) ≈ 2.807$
-- $n^(\log_b(a)) = n^2.807$
+- $\log_b(a) = \log_2(7) ≈ 2.807$
+- $n^{\log_b(a)} = n^2.807$
 - $f(n) = n²$
-- $n^(\log_b(a)) = n^2.807$
+- $n^{\log_b(a)} = n^2.807$
 - $2 < 2.807$ or f(n) grows slower 
 
 because f(n) grows slower, we can say that $O(n^2.8)$ or the recursive calls are the determining factor for runtime.
