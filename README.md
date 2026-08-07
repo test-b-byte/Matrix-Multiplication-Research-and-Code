@@ -385,14 +385,18 @@ to is seen if we could take further advantage of the code design to potential sh
 
 
 
-________
-Implementations 7 and 8
-
 ## Summary
 - Provide a summary of your findings
 - What did you learn?
 
 ## LLM Use Disclosure 
+Model: Claude (Anthropic), standard chat interface.
+Claude was used throughout this project primarily as a "rubber duck programmer" and discussing intentions, goals, and design options. Consistently used for
+Grammar and spelling checks, syntax checking and debugging, finding relevant blogs and academic papers, generating citation formats
+Markdown and LaTeX notation formatting. Claude was also used for conceptual learning support working through the underlying mathematics and theory behind matrix multiplication, Strassen's algorithm, the induction proof, and the Master Theorem derivation presented in this paper's Analysis section before any of it was implemented in code.
+Heavier AI involvement included Python code generation for the benchmark graphs, Claude wrote the initial plotting scripts.
+Nearly all other code the core C implementation, including matrix generation, standard multiplication, Strassen's recursive algorithm, and the benchmarking driver was analyzed and written by hand.
+All findings, benchmark data, and conclusions presented in this paper were independently verified by the author; AI assistance was directed and reviewed at each step of the process.
 
 
 ## References

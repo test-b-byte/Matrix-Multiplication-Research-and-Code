@@ -44,7 +44,7 @@
      * int sizes[] = {1,2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096}; // implementation 6, perfect powers, <= 32 for recursion base
      * int sizes[] = {1,2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048}; // implementation 7, perfect powers, <= 32 recursive base, sparse 
      */
-    int sizes[] = {1,2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384}; // imp 9 stress test, strassen only
+    int sizes[] = {1,2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096}; // imp 9 stress test, strassen only
     int numSizes = sizeof(sizes) / sizeof(sizes[0]);
 
     for (int i = 0; i < numSizes; i ++) {
