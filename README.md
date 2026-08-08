@@ -104,18 +104,11 @@ ______________________________________________
 
 ## Space complexity
 
-&nbsp;&nbsp;&nbsp;&nbsp;As one might expect, Strassen's trades speed for space complexity and memory management.
-Strassens algorithm is interesting because this can vary by a number of designs, although because Strassen's
-algorithm requires a broad number of matrices, submatrices, and even extra matrices for implementations such as padding non-square or non-perfect-power matrices.
-As such memory managment, particularly in a language like C, becomes very imortant. In my implementations I ran into a number of places where these trade offs actually continued
-to have an impact in the over performance based on design alone. If I had more time I would've liked to explore some of these trade offs more.
-Fortunately it is much easier to gauge and can be predicted with a simple geometric series[8]
+&nbsp;&nbsp;&nbsp;&nbsp;As one might expect, Strassen's trades speed for space complexity and memory management. Strassen's algorithm is interesting because this can vary by a number of designs, although because Strassen's algorithm requires a broad number of matrices, submatrices, and even extra matrices for implementations such as padding non-square or non-perfect-power matrices. As such, memory management, particularly in a language like C, becomes very important. In my implementations I ran into a number of places where these trade-offs actually continued to have an impact on the overall performance based on design alone. If I had more time I would've liked to explore some of these trade-offs more. Fortunately, it is much easier to gauge and can be predicted with a simple geometric series [7]
 
 $\sum_{i=1}^{\log_2 n} \frac{(n + \log_2 n)^2}{4^i} = (n + \log_2 n)^2 \left(\frac{1}{3} - \frac{4}{3n^2}\right) \leq \frac{n^2}{2}$[8]
 
-&nbsp;&nbsp;&nbsp;&nbsp;Where n is the size of the matrix. Fortunately for each recursive call, their paper claims that memory allcoation relative to the size of the inital matrix
-provides adequate storage due to the resulting matrices in the recursive calls being continuously halved. Ultimately seeing where this will converge is pretty simple.
-The recomnedation by Arrogini et al. summarizes at less then or equal to $(3/2)n^2$[8]
+&nbsp;&nbsp;&nbsp;&nbsp;Where n is the size of the matrix. Fortunately, for each recursive call, their paper claims that memory allocation relative to the size of the initial matrix provides adequate storage due to the resulting matrices in the recursive calls being continuously halved. Ultimately, seeing where this will converge is pretty simple. The recommendation by Arrigoni et al. summarizes at less than or equal to $(3/2)n^2$[7]
 
 &nbsp;&nbsp;&nbsp;&nbsp;While we will analyze the data in our own runs, this equation puts the space complexity at approximately $O(n^2)$
 We'll analyse this empirically by tracking the peak memory usage across the program runs.
@@ -182,10 +175,10 @@ fprintf(benchmarks_CSV, "size,algorithm,trial,time_sec,memory_bytes\n");
 ```
 
 
-&nbsp;&nbsp;&nbsp;&nbsp; A second key design choice was the data structures of the matrices themselves. The more common way we learned in class is a a double pointer array as shown below[4].
+&nbsp;&nbsp;&nbsp;&nbsp; A second key design choice was the data structures of the matrices themselves. The more common way we learned in class is a a double pointer array as shown below [8].
 The other option was to create a "flat" array, and using precise math and tracking to use single blocks of contiguous memory. Ultimately, I chose the latter. While double pointer design was more familiar and easier syntactically, a flattened array theoretically means the memory will be in one location, which could lead to faster computation. I included a NULL check, to let me know if there was not enough continguous memory located available. While the trade off may have been minimal in this project, I was happy to practice something new and learn a seperate design. Further design choices and implementations will be discussed as we explore the different benchmark tests.
 
-*Double Pointer array design for matrices*
+*Double Pointer array design for matrices* [8]
 ```c
 
 // Accessing an element:
@@ -264,9 +257,7 @@ Matrix strassen_recursion(Matrix A, Matrix B) {
 *Implementation 3 provides signifcant clue as to what is wrong*
 ![Standard vs. Strassen Multiplication Time, Per Trial (Imp_3_3000, cutoff=512)](results/imp3_3000_plot.png)
 
-&nbsp;&nbsp;&nbsp;&nbsp; As we started implementing a recursive cut-off point we had some improvement. Memory allocation matched expectations, with Strassens being an order of magnitude larger
-than Standard, however we still were not getting that time efficiency that we'd expect in this tradeoff. However, implementation gave me a huge hint when I saw that a matrix size of 2000, was practically
-faster then one of 1500, enarly exactly the same processing time as the same size (2000n) in a standard computation. In order to practice some defensive programming and work I had included two utilitiy methods that were likely slowing us down: Next_power_of2 and my padding/de_padding methods. These were designed to reecieve any number and simply adjust the size to the next power of 2 and then pad the matrix with 0's in order to over come Strassen's perfect square limitations.
+&nbsp;&nbsp;&nbsp;&nbsp; As we started implementing a recursive cut-off point we had some improvement. Memory allocation matched expectations, with Strassen's being an order of magnitude larger than Standard, however we still were not getting that time efficiency that we'd expect in this trade-off. However, this implementation gave me a huge hint when I saw that a matrix size of 2000 was practically faster than one of 1500, nearly exactly the same processing time as the same size (2000n) in a standard computation. In order to practice some defensive programming and work, I had included two utility methods that were likely slowing us down: next_power_of2 and my padding/de-padding methods. These were designed to receive any number and simply adjust the size to the next power of 2 and then pad the matrix with 0's in order to overcome Strassen's perfect square limitations.
 
 ```c
 
@@ -320,15 +311,13 @@ ____________________
 *Figure 7: Accidental typo of 4098 (instead of 4096) demonstrates iimmediate loss of time advantage*
 
 
-&nbsp;&nbsp;&nbsp;&nbsp; Key findings: so long as an appropriate recusive cut-off is implemented and Strassen's is computing a power of 2 matrix, it has considerable advantage
-passed $n=64$. Trade off in memory usage for time complexity is as expected. Data matches theoretical anaylsis. However, these advantgaes are lost quickly is Srtrassen's algorithm 
-takes on extra computational tasks such as increasing a matrix size to reach a perfect power or if it has to run exessive recursive calculations. 
+&nbsp;&nbsp;&nbsp;&nbsp;Key findings: so long as an appropriate recursive cut-off is implemented and Strassen's is computing a power of 2 matrix, it has a considerable advantage past $n=64$. Trade-off in memory usage for time complexity is as expected. Data matches theoretical analysis. However, these advantages are lost quickly if Strassen's algorithm takes on extra computational tasks such as increasing a matrix size to reach a perfect power or if it has to run excessive recursive calculations.
 
 
 ____________
 Implementaions 7-9
 ____________
-&nbsp;&nbsp;&nbsp;&nbsp;To further our analyis in further benchmark tests I decided to re run benchmark tests with and without sparse matrices (defined as a matrix where approximately 95% of the values are 0)
+&nbsp;&nbsp;&nbsp;&nbsp;To further our analysis in later benchmark tests, I decided to rerun tests with and without sparse matrices (defined as a matrix where approximately 95% of the values are 0)
 
 ```c
 Matrix generate_matrix(int n, int sparse) {
@@ -362,10 +351,9 @@ int sparse = 1;
 *Figure: With 95% of matrix values set to zero, both the raw timing curves and the speedup ratio progression are nearly identical to the dense case, confirming that neither standard nor Strassen's algorithm exploits sparsity in their dense-array implementations.*
 
 
-&nbsp;&nbsp;&nbsp;&nbsp; Ultimately the values inside the matrixes seems to make no notable difference. Strassens remains dominant in performance. If I had more time, one thing I would have liked
-to is seen if we could take further advantage of the code design to potential shirnk or remove steps if values = 0. However, wihtut supporting archetuexcture, sparse matrices appear to provide little difference in outcomes.
+&nbsp;&nbsp;&nbsp;&nbsp; Ultimately the values inside the matrices seem to make no notable difference. Strassen's remains dominant in performance. If I had more time, one thing I would have liked to see is whether we could take further advantage of the code design to potentially shrink or remove steps if values = 0. However, without supporting architecture, sparse matrices appear to provide little difference in outcomes.
 
-&nbsp;&nbsp;&nbsp;&nbsp;For my last check I decided to set an early return on Standard matrix multiplication for vallues over 2048 to save time and jsut run Strassen's on my computer to see how far it could go before breaching 5 minutes in compute time. This stress test means I have to close the program and therefore didn't popualte a CSV file, but was able to capture a screen shot of the values.
+&nbsp;&nbsp;&nbsp;&nbsp;For my last check I decided to set an early return on standard matrix multiplication for values over 2048 to save time and just run Strassen's on my computer to see how far it could go before breaching 5 minutes in compute time. This stress test means I had to close the program and therefore didn't populate a CSV file, but was able to capture a screenshot of the values.
 
 
 *Strassen's algorithm was able to compute up to 8192 values within 5 minutes*
@@ -374,7 +362,14 @@ to is seen if we could take further advantage of the code design to potential sh
 
 
 ## Summary
-&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;Strassen's algorithm is an effective method of matrix multiplication which uses increased memory ($O(n^2)$)and a recursive structure of submatrices to achieve a significant reduction in time complexity in square matrices that are perfect powers of 2 ($O(n^3)$ to $O(n^{2.8})$). Master's theorem and proof by induction can be used to verify this, and benchmark data results line up precisely with these predictions when properly implemented. However, Strassen's algorithm is relatively complex in implementation and relies on and loses its time efficiency advantage in a number of common situations which are not easily represented in academic proof. While I was able to create a functioning computation program, it took multiple tries and adjustments to correct various circumstances to get the desired outcomes. This includes recognizing the need for setting up a recursive cut-off, approximately around $n=2^5$ or $n=2^6$, and not needing additional compute to increase the matrix with padding. While padding the matrix and increasing it to the next power of 2 can still result in a correct matrix, the time efficiency advantage declines significantly.
+
+&nbsp;&nbsp;&nbsp;&nbsp; On a more personal level, I learned a tremendous amount from syntax, design, mathematics, theory, history, and application. If I had more time there are several places I'd investigate which would improve the scope of understanding and potentially reveal new insights. These include:
+- creating additional code to support optimizing results with sparse matrices.
+- analysing difference in performance with a two-pointers matrix design.
+- restructuring the recursive matrix generation in Strassen's algorithm to try using pointer and cutoff to simply re-use contiguous memory instead of contantly generating new matrices and freeing new matrices.
+
+These were not implemented in this project but each could possibly create changes in results, potentially yeilding a more efficient program.
 
 ## LLM Use Disclosure 
 Model: Claude (Anthropic), standard chat interface.
@@ -392,17 +387,18 @@ All findings, benchmark data, and conclusions presented in this paper were indep
 [2] Neso Academy. (2019, March 22). C Program for Matrix Multiplication (Part 1) [Video]. 
 YouTube. https://www.youtube.com/watch?v=aAFP5wsmH2k
 
-[5_3]	Negasa, D., Mohamed, N. O., & Ghani, A. (2026). MAC Performance and 
+[3]	Negasa, D., Mohamed, N. O., & Ghani, A. (2026). MAC Performance and 
 Algorithmic Optimization in Matrix Multiplication Workloads. arXiv preprint 
 arXiv:2606.01174. https://arxiv.org/abs/2606.01174
 
-[3-4] Strassen, V. (1969). Gaussian Elimination Is Not Optimal. 
+[4] Strassen, V. (1969). Gaussian Elimination Is Not Optimal. 
 Numerische Mathematik, 13(4), 354–356. https://doi.org/10.1007/BF02165411
 
-[4] Neso Academy. (2019, March 29). C Program for Matrix Multiplication (Part 2) [Video]. 
-YouTube. https://www.youtube.com/watch?v=jzdQqoG1tZs
+[5] Kamallesh, U. (2024, August 7). Why Strassen's Algorithm Is Not Used in 
+Deep Learning. Medium. 
+https://medium.com/@kamalu211/why-strassens-algorithm-is-not-used-in-deep-learning-ca8f0932355f
 
-[5]	Negasa, D., Mohamed, N. O., & Ghani, A. (2026). MAC Performance and 
+Negasa, D., Mohamed, N. O., & Ghani, A. (2026). MAC Performance and 
 Algorithmic Optimization in Matrix Multiplication Workloads. arXiv preprint 
 arXiv:2606.01174. https://arxiv.org/abs/2606.01174
 
@@ -410,19 +406,23 @@ arXiv:2606.01174. https://arxiv.org/abs/2606.01174
 solving divide-and-conquer recurrences. ACM SIGACT News, 12(3), 36–44. 
 https://doi.org/10.1145/1008861.1008865
 
-[7] Syed Mohiuddin. (2023, December 15). Strassens Matrix Multiplication - 
-Divide & Conquer | Design & Analysis of Algorithms [Video]. YouTube. 
-https://www.youtube.com/watch?v=ZJRPY0-3F-c
-
-[8] Arrigoni, V., Massini, A., Maggioli, F., & Rodolà, E. (2021). Efficiently 
+[7] Arrigoni, V., Massini, A., Maggioli, F., & Rodolà, E. (2021). Efficiently 
 Parallelizable Strassen-Based Multiplication of a Matrix by its Transpose. 
 arXiv preprint arXiv:2110.13042. https://arxiv.org/pdf/2110.13042
+
+[8] Neso Academy. (2019, March 29). C Program for Matrix Multiplication (Part 2) [Video]. 
+YouTube. https://www.youtube.com/watch?v=jzdQqoG1tZs
 
 [9] Mouhah, K., Faiz, H., & Bourhnane, S. (2023). Large Matrix Multiplication 
 Algorithms: Analysis and Comparison. In Proceedings of the 7th International 
 Conference on Algorithms, Computing and Systems (ICACS 2023). ACM. 
 https://doi.org/10.1145/3631908.3631910
 
-[10-5] Kamallesh, U. (2024, August 7). Why Strassen's Algorithm Is Not Used in 
-Deep Learning. Medium. 
-https://medium.com/@kamalu211/why-strassens-algorithm-is-not-used-in-deep-learning-ca8f0932355f
+
+[] Syed Mohiuddin. (2023, December 15). Strassens Matrix Multiplication - 
+Divide & Conquer | Design & Analysis of Algorithms [Video]. YouTube. 
+https://www.youtube.com/watch?v=ZJRPY0-3F-c
+
+[] Negasa, D., Mohamed, N. O., & Ghani, A. (2026). MAC Performance and 
+Algorithmic Optimization in Matrix Multiplication Workloads. arXiv preprint 
+arXiv:2606.01174. https://arxiv.org/abs/2606.01174
